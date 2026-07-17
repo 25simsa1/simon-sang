@@ -59,9 +59,11 @@ export function Footer() {
             <p className="mt-3">
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-1 text-[15px] font-medium text-accent transition-colors duration-200 hover:text-fg"
+                className="group inline-flex items-center gap-1 text-[15px] font-medium text-accent"
               >
-                Let&rsquo;s work together!
+                <span className="gradient-text-animated font-semibold">
+                  Let&rsquo;s work together!
+                </span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </p>

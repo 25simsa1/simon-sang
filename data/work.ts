@@ -19,6 +19,9 @@ export type Project = {
   year: string;
   /** One-line gray description under the grid tile. */
   blurb: string;
+  /** Blue "Try it out" pill bottom-right of the tile (her experiment cards).
+      Rendered as a sibling of the stretched link, never nested inside it. */
+  tryIt?: { label: string; href: string };
   /** URL segment for the case-study route /work/[slug]. */
   slug: string;
   /** Case-study Role column (these are solo projects). */
@@ -220,6 +223,7 @@ export const placeholderProjects: Project[] = [
   {
     title: "Spatial Canvas",
     year: "2024",
+    tryIt: { label: "Try it out", href: "/work/spatial-canvas" },
     blurb: "A collaborative design tool for spatial computing, focusing on infinite depth layouts.",
     slug: "spatial-canvas",
     role: "Concept placeholder",
@@ -271,6 +275,7 @@ export const placeholderProjects: Project[] = [
   {
     title: "Forma",
     year: "2023",
+    tryIt: { label: "Try it out", href: "/work/forma" },
     blurb: "Generative brand identity toolkit powered by simple CSS constraints.",
     slug: "forma",
     role: "Concept placeholder",

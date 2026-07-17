@@ -26,9 +26,17 @@ export function LocalTime({ city, timeZone }: { city: string; timeZone: string }
 
   if (!time) return null;
 
+  // Her live-clock touch: the colon blinks (CSS, off under reduced motion).
+  const [hours, rest] = time.split(":");
+
   return (
     <p className="font-mono text-xs text-faint">
-      {time} in {city}
+      <span aria-hidden="true">
+        {hours}
+        <span className="animate-blink">:</span>
+        {rest}
+      </span>
+      <span className="sr-only">{time}</span> in {city}
     </p>
   );
 }

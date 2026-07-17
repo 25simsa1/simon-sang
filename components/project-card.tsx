@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ShimmerImage } from "@/components/shimmer-image";
 import type { Project } from "@/data/work";
 
@@ -21,7 +22,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
       className="card-enter project-card group relative"
     >
       <div
-        className="card-soft relative aspect-[16/10] overflow-hidden rounded-[26px] border border-border transition-transform duration-300 group-hover:scale-[0.99] motion-reduce:group-hover:scale-100"
+        className="project-media card-soft relative aspect-[16/10] overflow-hidden rounded-[26px] border border-border transition-transform duration-300 group-hover:scale-[0.99] motion-reduce:group-hover:scale-100"
       >
         {project.image ? (
           <ShimmerImage
@@ -52,6 +53,18 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             • {project.year}
           </span>
         </h3>
+        {/* Blue pill (her try-it-btn 2:30): a SIBLING of the stretched link,
+            layered above it with z-10, so the card stays one link with no
+            nested interactive elements. */}
+        {project.tryIt && (
+          <a
+            href={project.tryIt.href}
+            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1 rounded-full bg-accent px-3.5 py-2 text-[13px] font-semibold text-accent-fg shadow-[0_4px_4px_rgba(0,0,0,0.08)] transition-transform duration-200 hover:scale-105 motion-reduce:hover:scale-100"
+          >
+            {project.tryIt.label}
+            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          </a>
+        )}
       </div>
       <p className="project-hover-text mt-3 px-1 text-base leading-snug text-muted">
         {project.blurb}

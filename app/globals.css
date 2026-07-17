@@ -140,7 +140,8 @@ body {
    --gradient-drift-duration. Slow enough that you can't watch it change —
    you only notice it's different when you look back. */
 :root {
-  --gradient-drift-duration: 28s;
+  /* 12s, near her 8s: alive when you look, calm when you don't. */
+  --gradient-drift-duration: 12s;
 }
 
 .hero-gradient {
@@ -529,6 +530,75 @@ body {
   }
 }
 
+/* Card media zoom (her hover-video substitute): the cover art breathes in
+   slightly while the card itself compresses to 0.99. GPU transform only. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card .project-media img {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .project-card:hover .project-media img,
+  .project-card:focus-within .project-media img {
+    transform: scale(1.04);
+  }
+}
+
+/* Her animated gradient text, restopped to AA-safe tones (her pastel stops
+   fail contrast on white). Decorative motion only — still readable if the
+   animation never runs. */
+.gradient-text-animated {
+  background-image: linear-gradient(
+    -60deg,
+    #7c3aed,
+    #db2777,
+    #2563eb,
+    #7c3aed
+  );
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gradient-text-animated {
+    animation: gradient-text-drift 6s ease-in-out infinite;
+  }
+}
+
+@keyframes gradient-text-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Her live-clock blinking colon (footer). Static under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-blink {
+    animation: colon-blink 1.2s steps(1) infinite;
+  }
+}
+
+@keyframes colon-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Her Apple-style squircle corners: progressive enhancement, browsers
+   without corner-shape keep plain rounded corners. */
+@supports (corner-shape: squircle) {
+  .project-card .project-media,
+  .card-soft,
+  .rounded-\[26px\] {
+    corner-shape: squircle;
+  }
+}
+
 /* Soft diffuse card shadow (her shadow-default), theme-aware via --shadow-soft. */
 .card-soft {
   box-shadow: var(--shadow-soft);
@@ -574,9 +644,15 @@ body {
   font-family: var(--font-figtree), system-ui, sans-serif;
 }
 
+/* Her custom blue selection, tones darkened until they clear AA. */
 ::selection {
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.dark ::selection {
+  background: #1e3a8a;
+  color: #dbeafe;
 }
 
 /* Visible focus everywhere — 2px accent ring with offset, never suppressed. */
