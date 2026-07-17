@@ -20,7 +20,7 @@ const previously = [
 export function PageHeader() {
   return (
     <div className="hero-gradient grain relative">
-      <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-6 px-5 pb-14 pt-10 sm:flex-row sm:items-center sm:px-8">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-6 pb-14 pt-10 sm:flex-row sm:items-center sm:px-16">
         <div>
           <p className="text-4xl font-medium tracking-[0.0125em] text-[#374151] dark:text-fg">
             <Link href="/">

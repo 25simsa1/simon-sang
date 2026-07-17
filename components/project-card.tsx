@@ -28,7 +28,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             src={project.image.src}
             alt={project.image.alt}
             fill
-            sizes="(max-width: 640px) 100vw, 430px"
+            sizes="(max-width: 640px) 100vw, 644px"
             className="object-cover"
             style={{ objectPosition: project.image.focal ?? "center" }}
           />

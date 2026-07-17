@@ -64,7 +64,8 @@ export default function RootLayout({
             <div aria-hidden="true" className="page-grain" />
             <PageHeader />
             <Nav />
-            <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 pb-12 pt-10 sm:px-8">
+            {/* Full-width canvas like the mock: 1440 frame, 64px gutters. */}
+            <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-6 pb-12 pt-10 sm:px-16">
               {children}
             </main>
             <Footer />
