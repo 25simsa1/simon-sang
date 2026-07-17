@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/case-study";
-import { projects } from "@/data/work";
+import { allProjects } from "@/data/work";
 
 /**
  * Plain case-study page: what you get on a hard load, a shared link, or
@@ -10,7 +10,7 @@ import { projects } from "@/data/work";
  * the modal instead (app/@modal).
  */
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return allProjects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = allProjects.find((p) => p.slug === slug);
   return { title: project?.title ?? "Project" };
 }
 
@@ -29,7 +29,7 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = allProjects.find((p) => p.slug === slug);
   if (!project) notFound();
   return (
     <div className="py-4">

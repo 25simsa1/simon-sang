@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
-import { projects } from "@/data/work";
+import { placeholderProjects } from "@/data/work";
 import { now, nowLinks } from "@/data/now";
 
 const nowRows = [
@@ -20,8 +20,10 @@ export default function HomePage() {
     <div>
       <h1 className="sr-only">Work</h1>
 
+      {/* TEMPORARY: the six Figma mock cards, per Simon (2026-07-17). Swap
+          back to `projects` before launch — see the note in data/work.ts. */}
       <ul className="grid gap-x-6 gap-y-10 pt-4 sm:grid-cols-2">
-        {projects.map((p, i) => (
+        {placeholderProjects.map((p, i) => (
           <li key={p.slug}>
             <ProjectCard project={p} index={i} />
           </li>

@@ -207,3 +207,117 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/**
+ * PLACEHOLDER cards from the Figma mock (file xhTVSPLP7Y6kBJujZ54Hh8), kept
+ * "for usability purposes for now" at Simon's request (2026-07-17). These are
+ * NOT real projects — Figma Make invented them. Swap them for real projects
+ * (or delete) before the site goes public, or the portfolio claims work Simon
+ * never did. The grid on the home page renders these; the real projects above
+ * still power /work and their case-study routes.
+ */
+export const placeholderProjects: Project[] = [
+  {
+    title: "Spatial Canvas",
+    year: "2024",
+    blurb: "A collaborative design tool for spatial computing, focusing on infinite depth layouts.",
+    slug: "spatial-canvas",
+    role: "Concept placeholder",
+    dates: "2024",
+    description:
+      "A collaborative design tool designed exclusively for spatial computing environments. It explores how design layouts behave when freed from traditional rectangular boundaries, incorporating natural hand-gesture layouts and infinite canvas depth.",
+    tags: ["Placeholder"],
+    image: {
+      src: "/work/figma/spatial-canvas.jpg",
+      alt: "Pastel translucent 3D geometric shapes floating on a soft gray background",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "Petal",
+    year: "2024",
+    blurb: "Personal finance app with mindful spending insights and interactive micro-animations.",
+    slug: "petal",
+    role: "Concept placeholder",
+    dates: "2024",
+    description:
+      "Personal finance app concept with mindful spending insights and interactive micro-animations.",
+    tags: ["Placeholder"],
+    image: {
+      src: "/work/figma/petal.jpg",
+      alt: "Pastel mobile app screen titled Petal showing a mindful spending ring chart",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "Lumen",
+    year: "2023",
+    blurb: "Reading companion with AI-powered highlights and contextual concept exploration.",
+    slug: "lumen",
+    role: "Concept placeholder",
+    dates: "2023",
+    description:
+      "Reading companion concept with AI-powered highlights and contextual concept exploration.",
+    tags: ["Placeholder"],
+    image: {
+      src: "/work/figma/lumen.jpg",
+      alt: "Warm photo of an open notebook and pen on a sunlit desk beside a coffee cup",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "Forma",
+    year: "2023",
+    blurb: "Generative brand identity toolkit powered by simple CSS constraints.",
+    slug: "forma",
+    role: "Concept placeholder",
+    dates: "2023",
+    description: "Generative brand identity toolkit concept powered by simple CSS constraints.",
+    tags: ["Placeholder"],
+    image: {
+      src: "/work/figma/forma.jpg",
+      alt: "Isometric illustration of colorful pastel blocks and cylinders arranged in a grid",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "Dwell",
+    year: "2022",
+    blurb: "Smart home dashboard reimagined as an ambient background interface.",
+    slug: "dwell",
+    role: "Concept placeholder",
+    dates: "2022",
+    description: "Smart home dashboard concept reimagined as an ambient background interface.",
+    tags: ["Placeholder"],
+    image: {
+      src: "/work/figma/dwell.jpg",
+      alt: "Minimal warm living room with a large ambient artwork screen on the wall",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "Topo",
+    year: "2022",
+    blurb: "Trail mapping app for weekend hikers highlighting elevation and terrain maps.",
+    slug: "topo",
+    role: "Concept placeholder",
+    dates: "2022",
+    description:
+      "Trail mapping app concept for weekend hikers highlighting elevation and terrain maps.",
+    tags: ["Placeholder"],
+    image: {
+      src: "/work/figma/topo.jpg",
+      alt: "Layered pastel ridgeline illustration of mountain elevation contours",
+      width: 1248,
+      height: 832,
+    },
+  },
+];
+
+/** Every slug-addressable project: real work + the temporary mock cards. */
+export const allProjects: Project[] = [...projects, ...placeholderProjects];
