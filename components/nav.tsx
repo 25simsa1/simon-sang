@@ -24,7 +24,7 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-[var(--z-nav)] flex justify-center px-5 py-3">
+    <header className="relative z-[var(--z-nav)] flex justify-center px-5 pb-2 pt-6">
       <nav aria-label="Primary">
         {/* Segmented pill (Figma node 2:16): gray track, frosted-glass sliding
             indicator on the active tab. Real links, the pill just follows. */}
