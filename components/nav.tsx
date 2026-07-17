@@ -12,6 +12,7 @@ const tabs = [
   { label: "Work", href: "/" },
   { label: "Research", href: "/research" },
   { label: "Play", href: "/play" },
+  { label: "Art", href: "/art" },
   { label: "About", href: "/about" },
 ];
 

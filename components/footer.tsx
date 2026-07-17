@@ -11,6 +11,7 @@ const footerNav = [
   { label: "Work", href: "/" },
   { label: "Research", href: "/research" },
   { label: "Play", href: "/play" },
+  { label: "Art", href: "/art" },
   { label: "About", href: "/about" },
   { label: "Writing", href: "/writing" },
   { label: "Work history", href: "/work" },
