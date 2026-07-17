@@ -295,7 +295,8 @@ export const apps: Project[] = [
     description:
       "A classifier fine-tuned on NBA discourse to grade how spicy a take is. DistilBERT trained on Apple silicon; the training labels were bootstrapped with an LLM, and the write-up says so plainly instead of hiding it.",
     tags: ["PyTorch", "DistilBERT", "NLP"],
-    github: "https://github.com/25simsa1/ai201-project3-takemeter",
+    github: "https://github.com/25simsa1/takemeter",
+    tryIt: { label: "View code", href: "https://github.com/25simsa1/takemeter" },
     image: {
       src: "/work/figma/takemeter.png",
       alt: "Illustration of a pastel gauge from cool green to molten rose, needle leaning hot",
