@@ -232,6 +232,8 @@ export const apps: Project[] = [
     slug: "dealfinder",
     role: "Solo builder",
     dates: "2026 – present",
+    github: "https://github.com/25simsa1/dealfinder",
+    tryIt: { label: "View code", href: "https://github.com/25simsa1/dealfinder" },
     description:
       "A best-deal engine that compares what things actually cost across retailers instead of trusting sticker discounts. The CLI core is built; next up is validation against real listings and a web front end so anyone can use it.",
     tags: ["Python", "CLI", "web app in progress"],
