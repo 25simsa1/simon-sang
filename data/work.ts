@@ -212,117 +212,111 @@ export const projects: Project[] = [
 ];
 
 /**
- * PLACEHOLDER cards from the Figma mock (file xhTVSPLP7Y6kBJujZ54Hh8), kept
- * "for usability purposes for now" at Simon's request (2026-07-17). These are
- * NOT real projects — Figma Make invented them. Swap them for real projects
- * (or delete) before the site goes public, or the portfolio claims work Simon
- * never did. The grid on the home page renders these; the real projects above
- * still power /work and their case-study routes.
+ * The home grid: Simon's own product-shaped work. A mix of things already
+ * built (dealfinder, benefit-finder, throughline, TakeMeter, Session Prep's
+ * MCP core) and things being built next (Blunder Lab, the web versions).
+ * Cards first, product later — but every card is Simon's own project, and
+ * descriptions say plainly what exists today. The cover art is decorative
+ * AI-generated placeholder art exported from the Figma mock; swap per-card
+ * as real screenshots/demos exist.
  */
-export const placeholderProjects: Project[] = [
+export const apps: Project[] = [
   {
-    title: "Spatial Canvas",
-    year: "2024",
-    tryIt: { label: "Try it out", href: "/work/spatial-canvas" },
-    blurb: "A collaborative design tool for spatial computing, focusing on infinite depth layouts.",
-    slug: "spatial-canvas",
-    role: "Concept placeholder",
-    dates: "2024",
+    title: "Dealfinder",
+    year: "2026",
+    blurb: "A price-aware shopping tool that hunts the genuinely best deal, not the loudest discount.",
+    slug: "dealfinder",
+    role: "Solo builder",
+    dates: "2026 – present",
     description:
-      "A collaborative design tool designed exclusively for spatial computing environments. It explores how design layouts behave when freed from traditional rectangular boundaries, incorporating natural hand-gesture layouts and infinite canvas depth.",
-    tags: ["Placeholder"],
-    image: {
-      src: "/work/figma/spatial-canvas.jpg",
-      alt: "Pastel translucent 3D geometric shapes floating on a soft gray background",
-      width: 1248,
-      height: 832,
-    },
-  },
-  {
-    title: "Petal",
-    year: "2024",
-    blurb: "Personal finance app with mindful spending insights and interactive micro-animations.",
-    slug: "petal",
-    role: "Concept placeholder",
-    dates: "2024",
-    description:
-      "Personal finance app concept with mindful spending insights and interactive micro-animations.",
-    tags: ["Placeholder"],
-    image: {
-      src: "/work/figma/petal.jpg",
-      alt: "Pastel mobile app screen titled Petal showing a mindful spending ring chart",
-      width: 1248,
-      height: 832,
-    },
-  },
-  {
-    title: "Lumen",
-    year: "2023",
-    blurb: "Reading companion with AI-powered highlights and contextual concept exploration.",
-    slug: "lumen",
-    role: "Concept placeholder",
-    dates: "2023",
-    description:
-      "Reading companion concept with AI-powered highlights and contextual concept exploration.",
-    tags: ["Placeholder"],
-    image: {
-      src: "/work/figma/lumen.jpg",
-      alt: "Warm photo of an open notebook and pen on a sunlit desk beside a coffee cup",
-      width: 1248,
-      height: 832,
-    },
-  },
-  {
-    title: "Forma",
-    year: "2023",
-    tryIt: { label: "Try it out", href: "/work/forma" },
-    blurb: "Generative brand identity toolkit powered by simple CSS constraints.",
-    slug: "forma",
-    role: "Concept placeholder",
-    dates: "2023",
-    description: "Generative brand identity toolkit concept powered by simple CSS constraints.",
-    tags: ["Placeholder"],
-    image: {
-      src: "/work/figma/forma.jpg",
-      alt: "Isometric illustration of colorful pastel blocks and cylinders arranged in a grid",
-      width: 1248,
-      height: 832,
-    },
-  },
-  {
-    title: "Dwell",
-    year: "2022",
-    blurb: "Smart home dashboard reimagined as an ambient background interface.",
-    slug: "dwell",
-    role: "Concept placeholder",
-    dates: "2022",
-    description: "Smart home dashboard concept reimagined as an ambient background interface.",
-    tags: ["Placeholder"],
-    image: {
-      src: "/work/figma/dwell.jpg",
-      alt: "Minimal warm living room with a large ambient artwork screen on the wall",
-      width: 1248,
-      height: 832,
-    },
-  },
-  {
-    title: "Topo",
-    year: "2022",
-    blurb: "Trail mapping app for weekend hikers highlighting elevation and terrain maps.",
-    slug: "topo",
-    role: "Concept placeholder",
-    dates: "2022",
-    description:
-      "Trail mapping app concept for weekend hikers highlighting elevation and terrain maps.",
-    tags: ["Placeholder"],
+      "A best-deal engine that compares what things actually cost across retailers instead of trusting sticker discounts. The CLI core is built; next up is validation against real listings and a web front end so anyone can use it.",
+    tags: ["Python", "CLI", "web app in progress"],
     image: {
       src: "/work/figma/topo.jpg",
-      alt: "Layered pastel ridgeline illustration of mountain elevation contours",
+      alt: "Decorative layered pastel ridgeline illustration, like overlapping price curves",
       width: 1248,
       height: 832,
     },
+  },
+  {
+    title: "Benefit Finder",
+    year: "2026",
+    blurb: "Screens 17 federal and Kansas benefit programs and tells people what they qualify for.",
+    slug: "benefit-finder",
+    role: "Solo builder",
+    dates: "2026 – present",
+    description:
+      "A benefits-screening tool covering 17 federal and Kansas programs, with the eligibility rules encoded transparently and 144 tests keeping them honest. Built as a CLI first; a web version is the natural next step so the people who need it can actually reach it.",
+    tags: ["Python", "rules engine", "144 tests"],
+    github: "https://github.com/25simsa1/benefit-finder",
+    tryIt: { label: "View code", href: "https://github.com/25simsa1/benefit-finder" },
+    image: {
+      src: "/work/figma/forma.jpg",
+      alt: "Decorative isometric illustration of pastel blocks assembling into a grid",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "Throughline",
+    year: "2026",
+    blurb: "Reads a chapter's sources and surfaces the cross-source connections a writer would want to cite.",
+    slug: "throughline",
+    role: "Solo builder",
+    dates: "2026 – present",
+    description:
+      "A research companion for a collaborator's book project: it reads all of a chapter's sources and surfaces connections across them, with a verbatim-quote guardrail so it can never invent a citation. Shipped and in calibration with the scholar's own rubric.",
+    tags: ["Python", "Claude Code skill", "verbatim-quote guardrail"],
+    github: "https://github.com/25simsa1/throughline",
+    tryIt: { label: "View code", href: "https://github.com/25simsa1/throughline" },
+    image: {
+      src: "/work/figma/lumen.jpg",
+      alt: "Decorative warm photo of an open notebook and pen on a sunlit desk",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "TakeMeter",
+    year: "2026",
+    blurb: "Grades NBA discourse from measured take to molten take with a fine-tuned DistilBERT.",
+    slug: "takemeter",
+    role: "Solo builder",
+    dates: "2026",
+    description:
+      "A classifier fine-tuned on NBA discourse to grade how spicy a take is. DistilBERT trained on Apple silicon; the training labels were bootstrapped with an LLM, and the write-up says so plainly instead of hiding it.",
+    tags: ["PyTorch", "DistilBERT", "NLP"],
+    github: "https://github.com/25simsa1/ai201-project3-takemeter",
+    image: {
+      src: "/work/figma/spatial-canvas.jpg",
+      alt: "Decorative pastel translucent 3D shapes of varied heat and color floating together",
+      width: 1248,
+      height: 832,
+    },
+  },
+  {
+    title: "Session Prep",
+    year: "2026",
+    blurb: "A pre-trade discipline check that grades your setup before you're allowed to size it.",
+    slug: "session-prep",
+    role: "Solo builder",
+    dates: "2026 – present",
+    description:
+      "A discipline layer for discretionary trading, born from research that found no automatable edge: position-sizing rules, a GO/CAUTION/BLOCK pre-trade check, a session journal, and review analytics. The MCP-tool core is built and merged; a standalone web app is in progress.",
+    tags: ["Python", "MCP", "SQLite", "web app in progress"],
+  },
+  {
+    title: "Blunder Lab",
+    year: "2026",
+    blurb: "A chess trainer that mines my own games for recurring blunders. Building next.",
+    slug: "blunder-lab",
+    role: "Concept — building next",
+    dates: "2026",
+    description:
+      "Planned next build: a trainer that pulls my chess.com games, finds the positions where I repeatedly go wrong, and drills them back at me. The card exists so the bar is public; the code comes next.",
+    tags: ["Next.js", "chess.com API", "planned"],
   },
 ];
 
-/** Every slug-addressable project: real work + the temporary mock cards. */
-export const allProjects: Project[] = [...projects, ...placeholderProjects];
+/** Every slug-addressable project: repo work + the product slate. */
+export const allProjects: Project[] = [...projects, ...apps];
