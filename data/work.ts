@@ -232,8 +232,8 @@ export const apps: Project[] = [
       "A best-deal engine that compares what things actually cost across retailers instead of trusting sticker discounts. The CLI core is built; next up is validation against real listings and a web front end so anyone can use it.",
     tags: ["Python", "CLI", "web app in progress"],
     image: {
-      src: "/work/figma/topo.jpg",
-      alt: "Decorative layered pastel ridgeline illustration, like overlapping price curves",
+      src: "/work/figma/dealfinder.png",
+      alt: "Illustration of three pastel price tags fanned out, the cheapest one ringed in blue with a green check",
       width: 1248,
       height: 832,
     },
@@ -251,8 +251,8 @@ export const apps: Project[] = [
     github: "https://github.com/25simsa1/benefit-finder",
     tryIt: { label: "View code", href: "https://github.com/25simsa1/benefit-finder" },
     image: {
-      src: "/work/figma/forma.jpg",
-      alt: "Decorative isometric illustration of pastel blocks assembling into a grid",
+      src: "/work/figma/benefit-finder.png",
+      alt: "Illustration of a pastel grid of program tiles, three marked with green checks",
       width: 1248,
       height: 832,
     },
@@ -270,8 +270,8 @@ export const apps: Project[] = [
     github: "https://github.com/25simsa1/throughline",
     tryIt: { label: "View code", href: "https://github.com/25simsa1/throughline" },
     image: {
-      src: "/work/figma/lumen.jpg",
-      alt: "Decorative warm photo of an open notebook and pen on a sunlit desk",
+      src: "/work/figma/throughline.png",
+      alt: "Illustration of three document pages joined by a single blue thread through their highlighted lines",
       width: 1248,
       height: 832,
     },
@@ -288,8 +288,8 @@ export const apps: Project[] = [
     tags: ["PyTorch", "DistilBERT", "NLP"],
     github: "https://github.com/25simsa1/ai201-project3-takemeter",
     image: {
-      src: "/work/figma/spatial-canvas.jpg",
-      alt: "Decorative pastel translucent 3D shapes of varied heat and color floating together",
+      src: "/work/figma/takemeter.png",
+      alt: "Illustration of a pastel gauge from cool green to molten rose, needle leaning hot",
       width: 1248,
       height: 832,
     },
@@ -304,6 +304,12 @@ export const apps: Project[] = [
     description:
       "A discipline layer for discretionary trading, born from research that found no automatable edge: position-sizing rules, a GO/CAUTION/BLOCK pre-trade check, a session journal, and review analytics. The MCP-tool core is built and merged; a standalone web app is in progress.",
     tags: ["Python", "MCP", "SQLite", "web app in progress"],
+    image: {
+      src: "/work/figma/session-prep.png",
+      alt: "Illustration of GO, CAUTION, and BLOCK pastel pills on a journal card, GO ringed in green",
+      width: 1248,
+      height: 832,
+    },
   },
   {
     title: "Blunder Lab",
@@ -315,6 +321,12 @@ export const apps: Project[] = [
     description:
       "Planned next build: a trainer that pulls my chess.com games, finds the positions where I repeatedly go wrong, and drills them back at me. The card exists so the bar is public; the code comes next.",
     tags: ["Next.js", "chess.com API", "planned"],
+    image: {
+      src: "/work/figma/blunder-lab.png",
+      alt: "Illustration of a pastel chessboard with one square highlighted red and marked with double question marks",
+      width: 1248,
+      height: 832,
+    },
   },
 ];
 
