@@ -11,7 +11,9 @@ import type { Project } from "@/data/work";
 export function CaseStudy({ project }: { project: Project }) {
   return (
     <div>
-      <div className="flex flex-wrap items-baseline gap-x-2">
+      {/* pr-28 keeps long titles clear of the modal's expand/close controls;
+          on the plain page it just wraps the title a touch earlier. */}
+      <div className="flex flex-wrap items-baseline gap-x-2 pr-28">
         <h2 className="text-2xl font-semibold tracking-tight">{project.title}</h2>
         <p className="text-base text-muted" aria-hidden="true">
           — {project.year}

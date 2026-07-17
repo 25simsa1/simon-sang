@@ -13,7 +13,7 @@ export default async function CaseStudyModalRoute({
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
   return (
-    <CaseStudyModal title={project.title}>
+    <CaseStudyModal title={project.title} slug={project.slug}>
       <CaseStudy project={project} />
     </CaseStudyModal>
   );
