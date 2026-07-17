@@ -22,6 +22,9 @@ export type Project = {
   /** Blue "Try it out" pill bottom-right of the tile (her experiment cards).
       Rendered as a sibling of the stretched link, never nested inside it. */
   tryIt?: { label: string; href: string };
+  /** Animated inline-SVG cover (components/cover-art.tsx). Takes precedence
+      over `image` on grid tiles; `image` remains the case-study/static art. */
+  cover?: string;
   /** URL segment for the case-study route /work/[slug]. */
   slug: string;
   /** Case-study Role column (these are solo projects). */
@@ -225,6 +228,7 @@ export const apps: Project[] = [
     title: "Dealfinder",
     year: "2026",
     blurb: "A price-aware shopping tool that hunts the genuinely best deal, not the loudest discount.",
+    cover: "dealfinder",
     slug: "dealfinder",
     role: "Solo builder",
     dates: "2026 – present",
@@ -242,6 +246,7 @@ export const apps: Project[] = [
     title: "Benefit Finder",
     year: "2026",
     blurb: "Screens 17 federal and Kansas benefit programs and tells people what they qualify for.",
+    cover: "benefit-finder",
     slug: "benefit-finder",
     role: "Solo builder",
     dates: "2026 – present",
@@ -261,6 +266,7 @@ export const apps: Project[] = [
     title: "Throughline",
     year: "2026",
     blurb: "Reads a chapter's sources and surfaces the cross-source connections a writer would want to cite.",
+    cover: "throughline",
     slug: "throughline",
     role: "Solo builder",
     dates: "2026 – present",
@@ -280,6 +286,7 @@ export const apps: Project[] = [
     title: "TakeMeter",
     year: "2026",
     blurb: "Grades NBA discourse from measured take to molten take with a fine-tuned DistilBERT.",
+    cover: "takemeter",
     slug: "takemeter",
     role: "Solo builder",
     dates: "2026",
@@ -298,6 +305,7 @@ export const apps: Project[] = [
     title: "Session Prep",
     year: "2026",
     blurb: "A pre-trade discipline check that grades your setup before you're allowed to size it.",
+    cover: "session-prep",
     slug: "session-prep",
     role: "Solo builder",
     dates: "2026 – present",
@@ -315,6 +323,7 @@ export const apps: Project[] = [
     title: "Blunder Lab",
     year: "2026",
     blurb: "A chess trainer that mines my own games for recurring blunders. Building next.",
+    cover: "blunder-lab",
     slug: "blunder-lab",
     role: "Concept — building next",
     dates: "2026",

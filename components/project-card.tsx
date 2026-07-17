@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CoverArt, type CoverId } from "@/components/cover-art";
 import { ShimmerImage } from "@/components/shimmer-image";
 import type { Project } from "@/data/work";
 
@@ -24,7 +25,9 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
       <div
         className="project-media card-soft relative aspect-[16/10] overflow-hidden rounded-[26px] border border-border transition-transform duration-300 group-hover:scale-[0.99] motion-reduce:group-hover:scale-100"
       >
-        {project.image ? (
+        {project.cover ? (
+          <CoverArt id={project.cover as CoverId} />
+        ) : project.image ? (
           <ShimmerImage
             src={project.image.src}
             alt={project.image.alt}

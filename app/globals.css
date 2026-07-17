@@ -603,6 +603,167 @@ body {
   }
 }
 
+/* Animated SVG covers (components/cover-art.tsx): every cover-* class is
+   inert at rest and animates only while its .project-card is hovered or
+   keyboard-focused, mirroring her hover-video behavior. All of it is gated
+   behind prefers-reduced-motion, and the artwork is fully legible static. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover .cover-float-a,
+  .project-card:focus-within .cover-float-a {
+    animation: cover-float 3.2s ease-in-out infinite;
+  }
+  .project-card:hover .cover-float-b,
+  .project-card:focus-within .cover-float-b {
+    animation: cover-float 3.2s ease-in-out 0.4s infinite;
+  }
+  .project-card:hover .cover-float-c,
+  .project-card:focus-within .cover-float-c {
+    animation: cover-float 3.2s ease-in-out 0.8s infinite;
+  }
+
+  .project-card:hover .cover-pop,
+  .project-card:focus-within .cover-pop,
+  .project-card:hover .cover-pop-1,
+  .project-card:focus-within .cover-pop-1 {
+    animation: cover-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .project-card:hover .cover-pop-2,
+  .project-card:focus-within .cover-pop-2 {
+    animation: cover-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  }
+  .project-card:hover .cover-pop-3,
+  .project-card:focus-within .cover-pop-3 {
+    animation: cover-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+  }
+
+  .project-card:hover .cover-draw,
+  .project-card:focus-within .cover-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cover-draw 1.1s ease-out both;
+  }
+
+  .project-card:hover .cover-sweep,
+  .project-card:focus-within .cover-sweep {
+    animation: cover-sweep 2.6s ease-in-out infinite;
+  }
+
+  .project-card:hover .cover-blink,
+  .project-card:focus-within .cover-blink {
+    animation: cover-blink 1.1s ease-in-out infinite;
+  }
+
+  .project-card:hover .cover-shake,
+  .project-card:focus-within .cover-shake {
+    animation: cover-shake 0.5s ease-in-out 0.25s 2;
+  }
+
+  .project-card:hover .cover-glow-1,
+  .project-card:focus-within .cover-glow-1 {
+    animation: cover-glow 2.4s ease-in-out infinite;
+  }
+  .project-card:hover .cover-glow-2,
+  .project-card:focus-within .cover-glow-2 {
+    animation: cover-glow 2.4s ease-in-out 0.8s infinite;
+  }
+  .project-card:hover .cover-glow-3,
+  .project-card:focus-within .cover-glow-3 {
+    animation: cover-glow 2.4s ease-in-out 1.6s infinite;
+  }
+}
+
+.cover-float-a,
+.cover-float-b,
+.cover-float-c,
+.cover-sweep,
+.cover-pop,
+.cover-pop-1,
+.cover-pop-2,
+.cover-pop-3,
+.cover-shake {
+  transform-box: view-box;
+}
+
+@keyframes cover-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cover-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cover-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cover-sweep {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-52deg);
+  }
+  70% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes cover-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes cover-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes cover-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
 /* Her Apple-style squircle corners: progressive enhancement, browsers
    without corner-shape keep plain rounded corners. */
 @supports (corner-shape: squircle) {
