@@ -38,6 +38,16 @@ export const roles: Role[] = [
     line: "Selected for mentored AI/ML research aimed at publication.",
   },
   {
+    // Started June 2026. Verified: Prof. Chaoran Wang is Assistant Professor of
+    // Writing at Colby (applied linguistics + generative AI in language education),
+    // so the framing leans applied rather than a CS-NLP lab.
+    // TODO(simon): confirm the exact research focus, and add a lab/page link if one exists.
+    org: "Colby College",
+    title: "LLM & Linguistics Researcher",
+    dates: "June 2026 – Present",
+    line: "Faculty-mentored research with Prof. Chaoran Wang on where large language models meet applied linguistics; how LLMs handle real language and writing, and what careful NLP evaluation can and cannot claim about it. Early work, and the questions are sharper than the answers for now.",
+  },
+  {
     org: "Parsifal Corporation",
     logo: "/work/logos/parsifal.png",
     title: "AI & Operations Automation Intern",
