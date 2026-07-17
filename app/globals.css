@@ -21,9 +21,12 @@
   --muted: #59616d;
   --faint: #9ca3af;
   --border: #e5e7eb;
-  --accent: #1a6b47;
+  /* #2563eb (blue-600), not the mock's #3b82f6: blue-500 on white is ~3.7:1
+     and fails AA for body-size text; blue-600 clears 4.5:1. Same hue family,
+     so the design intent survives the accessibility correction. */
+  --accent: #2563eb;
   --accent-fg: #ffffff;
-  --accent-soft: #1a6b4710;
+  --accent-soft: #2563eb14;
   --shadow-soft: 0px 4px 16px 0px rgba(209, 213, 219, 0.5);
 
   /* shadcn/ui semantic tokens, mapped onto the site palette.
@@ -54,9 +57,9 @@
   --muted: #a8a8a8;
   --faint: #8a8a8a;
   --border: #2c2c2c;
-  --accent: #51d88f;
+  --accent: #7fb3ff;
   --accent-fg: #161616;
-  --accent-soft: #51d88f14;
+  --accent-soft: #7fb3ff14;
   --shadow-soft: 0px 4px 16px 0px rgba(0, 0, 0, 0.45);
   --destructive: oklch(0.704 0.191 22.216);
 }
@@ -141,17 +144,15 @@ body {
 }
 
 .hero-gradient {
-  /* Muted rose/blush wash (the #c0455a family washed nearly to white, never
-     pink-purple, never saturated), dissolving to the page background by
-     roughly two-thirds down the band. The warmth still reaches the name. */
+  /* Pastel blue → lavender → pink → white, exact stops from the Figma header
+     band (node 2:7). Dissolves fully into the page background at the bottom. */
   background: linear-gradient(
     190deg,
-    #f6e3e6 0%,
-    #f6e6e1 18%,
-    #f8ece9 34%,
-    #fbf2f1 50%,
-    #fefbfb 64%,
-    #ffffff 74%,
+    #d5e0ff 0%,
+    #e2eaff 20%,
+    #f5e2ff 45%,
+    #fde9fa 70%,
+    #fff5fc 90%,
     #ffffff 100%
   );
   background-size: 220% 220%;
@@ -159,14 +160,14 @@ body {
 }
 
 .dark .hero-gradient {
-  /* Night version: deep wine/garnet glow, same low intensity as the old sage. */
+  /* Night version: the same blue→violet→plum walk, dimmed to charcoal. */
   background: linear-gradient(
     190deg,
-    #2f1d23 0%,
-    #2a1b20 12%,
-    #23191c 26%,
-    #1c1718 40%,
-    #161616 58%,
+    #1d2438 0%,
+    #1c2033 20%,
+    #241d31 45%,
+    #221a26 70%,
+    #19171b 90%,
     #161616 100%
   );
   background-size: 130% 130%;
@@ -279,7 +280,9 @@ body {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  background: var(--accent);
+  /* Defaults to the accent; the availability badge overrides with green via
+     --pulse-color so the "alive" dot stays green now that the accent is blue. */
+  background: var(--pulse-color, var(--accent));
   opacity: 0;
 }
 
@@ -333,10 +336,11 @@ body {
    the rate clamp is the real photosensitivity guard.) Period clamped ≥6s in
    the component. Knobs: --gridpulse-opacity (0 kills), --gridpulse-period. */
 :root {
-  /* 0.06 with the edge mask: visible sweep in the middle of the viewport,
-     fills fading to nothing at the edges (no blocky border cells). Clamped
-     at 0.08; 0 kills. */
-  --gridpulse-opacity: 0.06;
+  /* 0 (was 0.06): the blue accent reads far stronger on the pastel canvas than
+     the old sage green did — even at 0.03 a mid-sweep cell column looks like a
+     rendering glitch, not ambience. The layer and knob survive; raise to
+     re-enable. Clamped at 0.08. */
+  --gridpulse-opacity: 0;
   --gridpulse-period: 8s;
 }
 

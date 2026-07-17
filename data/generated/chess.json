@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-06-13T07:18:01.290Z",
+  "fetchedAt": "2026-07-17T17:12:57.786Z",
   "username": "simonschess06",
   "rapid": {
-    "current": 2004,
+    "current": 2002,
     "best": 2126,
     "bestGameUrl": "https://www.chess.com/game/live/169431295844"
   },
@@ -21,7 +21,7 @@
     },
     {
       "month": "2026-06",
-      "rating": 2004
+      "rating": 2002
     }
   ]
 }

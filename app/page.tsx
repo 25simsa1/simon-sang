@@ -35,7 +35,7 @@ export default function HomePage() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             {site.tagline}
           </p>
-          {/* Credentials line: inline logo marks + the availability dot. */}
+          {/* Credentials line: inline logo marks. */}
           <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted">
             Previously at{" "}
             {previously.map((c, i) => (
@@ -52,10 +52,18 @@ export default function HomePage() {
                 {i < previously.length - 2 ? "," : i === previously.length - 2 ? ", &" : "."}
               </span>
             ))}
+          </p>
+          {/* Availability badge (Figma status-badge 2:12): white pill, pulsing
+              green dot. The dot stays green even though the accent is blue. */}
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-white/90 px-3 py-1.5 shadow-[0_1px_4px_rgba(0,0,0,0.05)] dark:bg-white/10">
             <span
-              className="breathe-dot ml-1 inline-block h-2 w-2 shrink-0 rounded-full bg-accent"
+              className="pulse-dot inline-block h-2 w-2 shrink-0 rounded-full bg-[#16a34a] dark:bg-[#4ade80]"
+              style={{ "--pulse-color": "#16a34a" } as React.CSSProperties}
               aria-hidden="true"
             />
+            <span className="text-[13px] font-medium text-[#4b5563] dark:text-[#d4d4d4]">
+              available for work
+            </span>
           </p>
         </Reveal>
       </PageHero>
@@ -108,13 +116,13 @@ export default function HomePage() {
 
       <Reveal delay={0.6}>
         <p className="mt-12 text-sm text-muted">
-          Start with{" "}
+          The chess lives under{" "}
           <Link href="/play" className="text-accent underline underline-offset-4">
             Play
           </Link>
           {". The resume stuff is parked under "}
           <Link href="/work" className="text-accent underline underline-offset-4">
-            Work
+            work history
           </Link>
           , where it belongs.
         </p>

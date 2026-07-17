@@ -6,7 +6,10 @@ simonsang.com, Simon's personal site. Next.js 16 App Router, TypeScript, Tailwin
 
 ## Current status
 
-- Core pages are built (home, about, work, writing, play). Hero has an ambient chess-piece field, added and then made visible, then hugged to the band edges across the last three commits.
+- **Pastel redesign (branch `pastel-redesign`, 2026-07-17):** site restyled to match a Figma spec Simon approved (file xhTVSPLP7Y6kBJujZ54Hh8, built via Figma Make from michelle-liu.com's design language). Accent went green → blue (#2563eb light / #7fb3ff dark; the mock's #3b82f6 fails AA on white), hero gradient went rose → pastel blue/lavender/pink (exact Figma stops), nav became a centered segmented pill (Work / Research / Play / About; Work tab = home, /work/* stays under it), project tiles became rounded-26px media panels with a white "Title • Year" pill + gray blurb below (new `year`/`blurb`/`shortTitle` fields on Project; `pill` field removed), new /research page renders editorial abstract cards from `data/research.ts`, footer became the 4-column Figma layout (wordmark, nav incl. Writing/Work history/Resume, connect, social initials chips + clock + theme toggle), case study restyled with the gray meta panel and blue "Visit project" pill.
+- Grid-pulse ambient layer is disabled (`--gridpulse-opacity: 0`): on the pastel canvas the blue sweep read as a rendering glitch. Knob and component survive; knight tour, board hairlines, and hero pieces still carry the chess motif.
+- Tagline is now "Math, econ, and a comp sci minor at Colby College."; meta description is "pursuing the passionate sense of the potential" (both Simon's wording).
+- Core pages are built (home, about, work, writing, play). Hero has an ambient chess-piece field.
 - Chess win/loss/draw record was removed from the Play page in favor of the live rating chart and annotated games.
 - Three MDX posts exist in `content/`, `honest-research-fee-gap`, `resign-or-play-on`, `why-arc-agi-3-is-hard`.
 - `data/work.ts` has an uncommitted local edit in progress (not part of this doc pass, left alone).

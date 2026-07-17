@@ -13,6 +13,12 @@ export type Role = {
 
 export type Project = {
   title: string;
+  /** Short display name for the grid tile's white pill (defaults to title). */
+  shortTitle?: string;
+  /** Year shown next to the pill name ("Title • Year"). */
+  year: string;
+  /** One-line gray description under the grid tile. */
+  blurb: string;
   /** URL segment for the case-study route /work/[slug]. */
   slug: string;
   /** Case-study Role column (these are solo projects). */
@@ -21,12 +27,10 @@ export type Project = {
   description: string;
   tags: string[];
   github?: string;
-  /** Real media image. Grid cards crop it to a uniform 16/9 panel via
+  /** Real media image. Grid cards crop it to a uniform 16/10 panel via
       object-cover; `focal` sets object-position (e.g. "center top") so the crop
       keeps the right region. The case-study view shows the full, uncropped image. */
   image?: { src: string; alt: string; width: number; height: number; focal?: string };
-  /** Short pill label shown on the media panel, "Name · Year" style. */
-  pill?: string;
 };
 
 export const roles: Role[] = [
@@ -92,6 +96,9 @@ export const roles: Role[] = [
 export const projects: Project[] = [
   {
     title: "ARC-AGI-3 Research System",
+    shortTitle: "ARC-AGI-3",
+    year: "2026",
+    blurb: "A training-free reasoning system for ARC-AGI-3 with zero LLM calls at inference time.",
     slug: "arc-agi-3",
     role: "Solo researcher & builder",
     dates: "June 2026 – present",
@@ -105,10 +112,12 @@ export const projects: Project[] = [
       width: 1408,
       height: 768,
     },
-    pill: "ARC-AGI-3 · 2026",
   },
   {
     title: "Crypto Market Microstructure Platform",
+    shortTitle: "Microstructure",
+    year: "2026",
+    blurb: "Production-grade order-book capture and a backtester whose headline result is honestly negative.",
     slug: "crypto-microstructure",
     role: "Solo builder",
     dates: "May 2026 – present",
@@ -122,10 +131,11 @@ export const projects: Project[] = [
       width: 768,
       height: 400,
     },
-    pill: "Microstructure · 2026",
   },
   {
     title: "Micrograd",
+    year: "2026",
+    blurb: "A scalar autograd engine with reverse-mode backprop, standard library only.",
     slug: "micrograd",
     role: "Solo builder",
     dates: "2026",
@@ -139,10 +149,11 @@ export const projects: Project[] = [
       width: 1376,
       height: 768,
     },
-    pill: "Micrograd · 2026",
   },
   {
     title: "arXiv Frontier",
+    year: "2026",
+    blurb: "A CLI that ranks recent ML papers by recency, citation impact, and venue.",
     slug: "arxiv-frontier",
     role: "Solo builder",
     dates: "2026",
@@ -160,25 +171,27 @@ export const projects: Project[] = [
       // cropping the lower gray tail. (Case-study view still shows the full chart.)
       focal: "center 16%",
     },
-    pill: "arXiv Frontier · 2026",
   },
   {
     // No README in the repo yet, so no claims about what it does.
     // TODO(simon): supply real cover art + a 1-2 line description for Project-Sinan.
     // Until then the card falls back to the neutral monogram panel (no image/tint).
     title: "Project Sinan",
+    year: "2026",
+    blurb: "Python project.",
     slug: "project-sinan",
     role: "Solo builder",
     dates: "2026",
     description: "Python project.",
     tags: ["Python"],
     github: "https://github.com/25simsa1/Project-Sinan",
-    pill: "Project Sinan · 2026",
   },
   {
     // The repo slug is java-interpretor, but the README names it tinylang:
     // a JavaScript-built mini-language. "Java Interpreter" would misdescribe it.
     title: "Tinylang",
+    year: "2026",
+    blurb: "A small interpreted language built from scratch in JavaScript, with a REPL.",
     slug: "tinylang",
     role: "Solo builder",
     dates: "2026",
@@ -192,6 +205,5 @@ export const projects: Project[] = [
       width: 717,
       height: 607,
     },
-    pill: "Tinylang · 2026",
   },
 ];
