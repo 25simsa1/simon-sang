@@ -508,6 +508,27 @@ body {
   }
 }
 
+/* Project-card description reveal (her .project-hover-text, verbatim timing):
+   hidden at rest on desktop, fades/slides in on hover — and on keyboard focus
+   via :focus-within, so tab users get the same information. Mobile keeps the
+   description always visible (touch has no hover). Under reduced motion the
+   text is simply always visible; information never depends on an animation. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .project-card .project-hover-text {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.3s ease-out;
+  }
+
+  .project-card:hover .project-hover-text,
+  .project-card:focus-within .project-hover-text {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Soft diffuse card shadow (her shadow-default), theme-aware via --shadow-soft. */
 .card-soft {
   box-shadow: var(--shadow-soft);

@@ -18,7 +18,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
   return (
     <article
       style={{ animationDelay: `${Math.min(index * 60, 300)}ms` }}
-      className="card-enter group relative"
+      className="card-enter project-card group relative"
     >
       <div
         className="card-soft relative aspect-[16/10] overflow-hidden rounded-[26px] border border-border transition-transform duration-300 group-hover:scale-[0.99] motion-reduce:group-hover:scale-100"
@@ -53,7 +53,9 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           </span>
         </h3>
       </div>
-      <p className="mt-3 px-1 text-base leading-snug text-muted">{project.blurb}</p>
+      <p className="project-hover-text mt-3 px-1 text-base leading-snug text-muted">
+        {project.blurb}
+      </p>
     </article>
   );
 }
