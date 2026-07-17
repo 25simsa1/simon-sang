@@ -1,9 +1,8 @@
 export const site = {
   name: "Simon Sang",
   url: "https://simonsang.com", // update when you pick a domain
-  tagline: "I enjoy the journey and I also enjoy making it easier.",
-  description:
-    "Simon Sang: math, econ & CS at Colby College. AI/ML research, quantitative finance, chess, and honest negative results.",
+  tagline: "Math, econ, and a comp sci minor at Colby College.",
+  description: "pursuing the passionate sense of the potential",
   email: "simonlapsang@gmail.com",
   location: "Kansas City, KS / Waterville, ME",
   resume: "/resume.pdf",

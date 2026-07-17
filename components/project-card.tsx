@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CoverArt, type CoverId } from "@/components/cover-art";
 import { ShimmerImage } from "@/components/shimmer-image";
 import type { Project } from "@/data/work";
 
@@ -9,60 +11,67 @@ function monogram(title: string): string {
 }
 
 /**
- * Large rounded project card (her work-grid card): media panel with the white
- * pill label bottom-left, title + dates below. The whole card is one stretched
- * Link to the case-study route /work/[slug] (opens as a modal over the page,
- * a plain page on hard navigation). GitHub links live inside the case study.
+ * Work-grid tile (Figma node 2:25): a rounded-26px media panel with the white
+ * "Title • Year" pill floating bottom-left, and a one-line gray description
+ * below the panel. The pill holds the card's h3 + stretched Link, so the whole
+ * card is one link with no nested interactive elements.
  */
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   return (
     <article
       style={{ animationDelay: `${Math.min(index * 60, 300)}ms` }}
-      className="card-enter card-soft group relative overflow-hidden rounded-2xl border border-border bg-bg transition-all duration-300 hover:scale-[0.99] hover:border-accent/60 motion-reduce:hover:scale-100"
+      className="card-enter project-card group relative"
     >
-      {/* Fixed 16/9 panel for every card so a portrait/square cover can't make
-          one card taller than its row siblings; object-cover + per-image focal
-          point decides which region of the cover shows. */}
       <div
-        aria-hidden={project.image ? undefined : "true"}
-        className="relative aspect-[16/9]"
+        className="project-media card-soft relative aspect-[16/10] overflow-hidden rounded-[26px] border border-border transition-transform duration-300 group-hover:scale-[0.99] motion-reduce:group-hover:scale-100"
       >
-        {project.image ? (
+        {project.cover ? (
+          <CoverArt id={project.cover as CoverId} />
+        ) : project.image ? (
           <ShimmerImage
             src={project.image.src}
             alt={project.image.alt}
             fill
-            sizes="(max-width: 640px) 100vw, 430px"
+            sizes="(max-width: 640px) 100vw, 644px"
             className="object-cover"
             style={{ objectPosition: project.image.focal ?? "center" }}
           />
         ) : (
-          // Neutral monogram fallback until real imagery exists (mirrors the
-          // gray chip on the Work page). Replaces the old pastel tint.
+          // Neutral monogram fallback until real imagery exists. No fake art.
           <div className="flex h-full w-full items-center justify-center bg-bg-elevated dark:opacity-80">
             <span aria-hidden="true" className="font-mono text-2xl text-faint">
               {monogram(project.title)}
             </span>
           </div>
         )}
-        {project.pill && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[11px] text-[#374151] shadow-[0_1px_4px_rgba(0,0,0,0.08)]">
-            {project.pill}
-          </span>
-        )}
-      </div>
-      <div className="p-5">
-        <h3 className="font-medium">
-          {/* Stretched link: the whole card is one Link, no nested interactives. */}
+        {/* White pill stays white in both themes — it sits on imagery. */}
+        <h3 className="absolute bottom-4 left-4 flex items-baseline gap-1 rounded-full bg-white/95 px-4 py-2 text-sm shadow-[0_4px_4px_rgba(0,0,0,0.05)]">
           <Link
             href={`/work/${project.slug}`}
-            className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-accent"
+            className="font-semibold text-[#111827] after:absolute after:inset-0 after:rounded-[26px]"
           >
-            {project.title}
+            {project.shortTitle ?? project.title}
           </Link>
+          <span className="font-normal text-[#6b7280]" aria-hidden="true">
+            • {project.year}
+          </span>
         </h3>
-        <p className="mt-0.5 font-mono text-xs text-faint">{project.dates}</p>
+        {/* Blue pill (her try-it-btn 2:30): a SIBLING of the stretched link,
+            layered above it with z-10, so the card stays one link with no
+            nested interactive elements. */}
+        {project.tryIt && (
+          <a
+            href={project.tryIt.href}
+            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1 rounded-full bg-accent px-3.5 py-2 text-[13px] font-semibold text-accent-fg shadow-[0_4px_4px_rgba(0,0,0,0.08)] transition-transform duration-200 hover:scale-105 motion-reduce:hover:scale-100"
+          >
+            {project.tryIt.label}
+            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          </a>
+        )}
       </div>
+      <p className="project-hover-text mt-3 px-1 text-base leading-snug text-muted">
+        {project.blurb}
+      </p>
     </article>
   );
 }

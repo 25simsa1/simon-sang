@@ -1,11 +1,9 @@
 import { cn } from "@/lib/utils";
-import { HeroPieces } from "@/components/hero-pieces";
 
 /**
- * Full-bleed hero band, adapted from michelle-liu.com's gradient page header:
- * an animated green aurora settling into the page background, with a film-grain
- * overlay. Pages pass their h1 and lede as children so the heading hierarchy
- * stays in the page's own markup.
+ * Per-page heading block. The gradient band now lives in the global
+ * PageHeader (layout), so this is just the h1 + lede the page passes in,
+ * with the decorative chess-coordinate marker kept at whisper volume.
  */
 export function PageHero({
   square,
@@ -17,16 +15,13 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <div className="hero-gradient grain relative left-1/2 -mt-12 mb-12 w-screen -translate-x-1/2">
-      <HeroPieces />
-      <div className={cn("mx-auto max-w-4xl px-5 pb-10 pt-16 sm:px-8", className)}>
-        {square && (
-          <p aria-hidden="true" className="mb-4 font-mono text-xs text-faint select-none">
-            {square}
-          </p>
-        )}
-        {children}
-      </div>
+    <div className={cn("mb-10", className)}>
+      {square && (
+        <p aria-hidden="true" className="mb-3 font-mono text-xs text-faint select-none">
+          {square}
+        </p>
+      )}
+      {children}
     </div>
   );
 }

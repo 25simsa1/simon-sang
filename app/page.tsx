@@ -1,20 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import { DecodeText } from "@/components/decode-text";
-import { PageHero } from "@/components/page-hero";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
-import { site, pageSquares } from "@/data/site";
-import { projects } from "@/data/work";
+import { apps } from "@/data/work";
 import { now, nowLinks } from "@/data/now";
-
-/** Inline 16px logo marks for the credentials line (grayscale so they sit
-    quietly in the text, her Apple-glyph treatment). */
-const previously = [
-  { name: "Parsifal", logo: "/work/logos/parsifal.png" },
-  { name: "NeuralSeek", logo: "/work/logos/neuralseek.png" },
-  { name: "Mangusta Capital", logo: "/work/logos/mangusta.png" },
-];
 
 const nowRows = [
   { label: "building", value: now.building, href: nowLinks.building },
@@ -22,57 +10,28 @@ const nowRows = [
   { label: "playing", value: now.playing, href: nowLinks.playing },
 ];
 
+/**
+ * The Work tab (home): the global PageHeader carries the wordmark and
+ * tagline, so this page is the project grid itself — Figma's layout where
+ * the work greets you right under the nav.
+ */
 export default function HomePage() {
   return (
     <div>
-      <PageHero square={pageSquares.home} className="pb-4 pt-20 sm:pt-24">
-        <h1 className="text-4xl font-medium tracking-[0.0125em] sm:text-5xl">
-          <DecodeText text="simon sang" />
-        </h1>
+      <h1 className="sr-only">Work</h1>
 
-        <Reveal delay={0.15}>
-          {/* Quiet gray subtitle, one line on desktop. */}
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            {site.tagline}
-          </p>
-          {/* Credentials line: inline logo marks + the availability dot. */}
-          <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted">
-            Previously at{" "}
-            {previously.map((c, i) => (
-              <span key={c.name} className="inline-flex items-center gap-1">
-                <Image
-                  src={c.logo}
-                  alt=""
-                  aria-hidden="true"
-                  width={16}
-                  height={16}
-                  className="inline-block rounded-full opacity-80 grayscale"
-                />
-                {c.name}
-                {i < previously.length - 2 ? "," : i === previously.length - 2 ? ", &" : "."}
-              </span>
-            ))}
-            <span
-              className="breathe-dot ml-1 inline-block h-2 w-2 shrink-0 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-          </p>
-        </Reveal>
-      </PageHero>
-
-      {/* The work greets you: 2-up grid of case-study cards. */}
-      <Reveal delay={0.3}>
-        <ul className="grid gap-5 sm:grid-cols-2">
-          {projects.map((p, i) => (
-            <li key={p.slug}>
-              <ProjectCard project={p} index={i} />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+      {/* Simon's product slate: built things + building-next concepts, all
+          his own work — see the `apps` note in data/work.ts. */}
+      <ul className="grid gap-x-6 gap-y-10 pt-4 sm:grid-cols-2">
+        {apps.map((p, i) => (
+          <li key={p.slug}>
+            <ProjectCard project={p} index={i} />
+          </li>
+        ))}
+      </ul>
 
       {/* NOW, compressed: one compact strip below the grid. */}
-      <Reveal delay={0.45}>
+      <Reveal delay={0.2}>
         <section className="mt-16" aria-labelledby="now-heading">
           <div className="flex items-baseline justify-between">
             <h2 id="now-heading" className="text-sm font-medium uppercase tracking-wider text-muted">
@@ -106,15 +65,15 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      <Reveal delay={0.6}>
+      <Reveal delay={0.35}>
         <p className="mt-12 text-sm text-muted">
-          Start with{" "}
+          The chess lives under{" "}
           <Link href="/play" className="text-accent underline underline-offset-4">
             Play
           </Link>
           {". The resume stuff is parked under "}
           <Link href="/work" className="text-accent underline underline-offset-4">
-            Work
+            work history
           </Link>
           , where it belongs.
         </p>

@@ -6,6 +6,7 @@ import { CursorFollower } from "@/components/cursor-follower";
 import { KnightTour } from "@/components/knight-tour";
 import { GridPulse } from "@/components/grid-pulse";
 import { Nav } from "@/components/nav";
+import { PageHeader } from "@/components/page-header";
 import { Footer } from "@/components/footer";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -61,8 +62,10 @@ export default function RootLayout({
             <GridPulse />
             {/* Static film grain — flat areas read printed, not rendered. */}
             <div aria-hidden="true" className="page-grain" />
+            <PageHeader />
             <Nav />
-            <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 py-12 sm:px-8">
+            {/* Full-width canvas like the mock: 1440 frame, 64px gutters. */}
+            <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-6 pb-12 pt-10 sm:px-16">
               {children}
             </main>
             <Footer />

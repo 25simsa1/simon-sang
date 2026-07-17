@@ -4,62 +4,59 @@ import type { Project } from "@/data/work";
 
 /**
  * Case-study body, shared by the route-backed modal and the plain
- * /work/[slug] page: small art mark + title, the four-column metadata header
- * (Timeline / Role / Stack / Links), then the description and full image.
+ * /work/[slug] page (Figma modal-card 2:114): title — year + role line,
+ * description with a blue "Visit project" pill when a repo exists, the
+ * gray meta panel (Timeline / Role / Stack), then the full image.
  */
 export function CaseStudy({ project }: { project: Project }) {
   return (
     <div>
-      <div className="flex items-center gap-4">
-        {project.image && (
-          <span
-            className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-border"
-            aria-hidden="true"
-          >
-            <ShimmerImage src={project.image.src} alt="" fill sizes="48px" className="object-cover" />
-          </span>
-        )}
+      {/* pr-28 keeps long titles clear of the modal's expand/close controls;
+          on the plain page it just wraps the title a touch earlier. */}
+      <div className="flex flex-wrap items-baseline gap-x-2 pr-28">
         <h2 className="text-2xl font-semibold tracking-tight">{project.title}</h2>
+        <p className="text-base text-muted" aria-hidden="true">
+          — {project.year}
+        </p>
       </div>
+      <p className="mt-1 text-sm font-medium text-muted">{project.role}</p>
 
-      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border py-4 sm:grid-cols-4">
-        <div>
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted">Timeline</dt>
-          <dd className="mt-1 text-sm">{project.dates}</dd>
+      <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start">
+        <div className="flex-1">
+          <p className="text-[15px] leading-relaxed text-muted">{project.description}</p>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition-opacity duration-200 hover:opacity-85"
+            >
+              Visit project
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
-        <div>
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted">Role</dt>
-          <dd className="mt-1 text-sm">{project.role}</dd>
-        </div>
-        <div>
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted">Stack</dt>
-          <dd className="mt-1 text-sm">{project.tags.join(", ")}</dd>
-        </div>
-        <div>
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted">Links</dt>
-          <dd className="mt-1 text-sm">
-            {project.github ? (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-fg"
-              >
-                GitHub
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            ) : (
-              <span className="text-muted">None yet</span>
-            )}
-          </dd>
-        </div>
-      </dl>
 
-      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted">{project.description}</p>
+        {/* Meta panel (the Figma tools-grid): label left, value right. */}
+        <dl className="flex w-full flex-col gap-3 rounded-2xl bg-bg-elevated p-4 text-sm sm:w-64 sm:shrink-0">
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-muted">Timeline</dt>
+            <dd className="text-right font-medium">{project.dates}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-muted">Role</dt>
+            <dd className="text-right font-medium">{project.role}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-muted">Stack</dt>
+            <dd className="text-right font-medium">{project.tags.join(", ")}</dd>
+          </div>
+        </dl>
+      </div>
 
       {project.image && (
         <div
-          className="relative mt-6 overflow-hidden rounded-xl border border-border"
+          className="relative mt-6 overflow-hidden rounded-2xl border border-border"
           style={{ aspectRatio: `${project.image.width} / ${project.image.height}` }}
         >
           <ShimmerImage
