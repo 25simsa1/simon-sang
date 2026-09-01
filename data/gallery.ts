@@ -6,14 +6,14 @@ export type Artwork = {
 };
 
 /**
- * "People of the TTC" — Simon's ink-and-watercolour figure studies of riders
- * on the Toronto subway. One continuous series, so the gallery shows them as a
- * single masonry wall rather than titled one-offs.
+ * "People of the KC Streetcar" — Simon's ink-and-watercolour figure studies of
+ * riders on the Kansas City streetcar. One continuous series, so the gallery
+ * shows them as a single masonry wall rather than titled one-offs.
  */
 export const gallery = {
-  title: "People of the TTC",
+  title: "People of the KC Streetcar",
   blurb:
-    "Ink and watercolour studies of strangers on the Toronto subway. Same pen, same bench, a different life every few minutes.",
+    "Ink and watercolour studies of strangers on the KC Streetcar. Same pen, same bench, a different life every few minutes.",
 } as const;
 
 export const artworks: Artwork[] = [
@@ -67,7 +67,7 @@ export const artworks: Artwork[] = [
   },
   {
     src: "/gallery/transit-09.webp",
-    alt: "Ink and watercolour drawing of three riders side by side on a subway bench, each lost in their own world",
+    alt: "Ink and watercolour drawing of three riders side by side on a streetcar bench, each lost in their own world",
     width: 1080,
     height: 1043,
   },
