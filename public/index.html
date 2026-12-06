@@ -99,6 +99,8 @@
   .rows { list-style: none; display: flex; flex-direction: column; gap: 28px; }
   .rows strong { display: block; font-weight: 500; }
   .rows span { display: block; margin-top: 6px; opacity: .55; }
+  .rows a strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(0,0,0,.28); transition: text-decoration-color var(--t-touch) ease-out; }
+  .rows a:hover strong, .rows a:focus-visible strong { text-decoration-color: #000; }
   .links { list-style: none; display: flex; flex-direction: column; align-items: center; gap: .75rem; }
   .copy { position: relative; }
   .copy output { position: absolute; left: calc(100% + .75rem); top: 50%; transform: translateY(-50%); white-space: nowrap; opacity: 0; transition: opacity var(--t-touch) ease-in-out; }
@@ -174,12 +176,24 @@
       <h1 id="h-research">Research</h1>
       <ul class="rows">
         <li>
-          <strong>Beyond Query Linearity: The Case for Nonlinear Queries</strong>
+          <a href="https://github.com/25simsa1/1beyond_query_linearity" target="_blank" rel="noopener"><strong>Beyond Query Linearity: The Case for Nonlinear Queries</strong></a>
           <span>Co-author, accepted to the SLM-Agents workshop at NeurIPS 2026</span>
         </li>
         <li>
-          <strong>Alignment Without Binding: A Credit-Depth Threshold for Cross-Modal Transfer in Local Learning</strong>
+          <a href="https://github.com/25simsa1/encoder_encoder_PCN" target="_blank" rel="noopener"><strong>Alignment Without Binding: A Credit-Depth Threshold for Cross-Modal Transfer in Local Learning</strong></a>
           <span>With Anthony Yeh, accepted to NeurIPS 2026 workshops</span>
+        </li>
+        <li>
+          <a href="https://github.com/25simsa1/dependence-is-not-origin" target="_blank" rel="noopener"><strong>Dependence Is Not Origin</strong></a>
+          <span>Solo audit of two attention nonlinearities that traced 81% of a reported gain to the training recipe</span>
+        </li>
+        <li>
+          <a href="https://github.com/25simsa1/graderhack" target="_blank" rel="noopener"><strong>GraderHack</strong></a>
+          <span>When small models learn to cheat their graders, my project in the NTI GStar program</span>
+        </li>
+        <li>
+          <a href="/notes/protein-sae-baselines"><strong>Random Baselines for Protein SAE Features</strong></a>
+          <span>How many concept matches would also appear with features that were never trained, working draft</span>
         </li>
       </ul>
     </div>
@@ -190,12 +204,24 @@
       <h1 id="h-projects">Projects</h1>
       <ul class="rows">
         <li>
-          <a class="rolls" href="https://github.com/25simsa1/nest-pareto-negotiation" target="_blank" rel="noopener"><strong data-roll>Pareto Multi-Attribute Negotiation</strong></a>
+          <a href="https://github.com/25simsa1/nest-pareto-negotiation" target="_blank" rel="noopener"><strong>Pareto Multi-Attribute Negotiation</strong></a>
           <span>Top 5 at NANDAHack, hosted by the MIT Media Lab and HCLTech</span>
         </li>
         <li>
-          <a class="rolls" href="https://colbymajorguide.com" target="_blank" rel="noopener"><strong data-roll>Colby Major Guide</strong></a>
+          <a href="https://colbymajorguide.com" target="_blank" rel="noopener"><strong>Colby Major Guide</strong></a>
           <span>Every Colby program and its requirements as one interactive chart</span>
+        </li>
+        <li>
+          <a href="https://github.com/25simsa1/crypto-microstructure" target="_blank" rel="noopener"><strong>Crypto Market Microstructure</strong></a>
+          <span>Live order book and trade data from three exchanges, with a pre-registered effect that replicated on two new venues</span>
+        </li>
+        <li>
+          <a href="https://github.com/25simsa1/dealfinder" target="_blank" rel="noopener"><strong>dealfinder</strong></a>
+          <span>Command line tool that scores each deal against comparable listings and flags the ones that look too good to be true</span>
+        </li>
+        <li>
+          <a href="/notes/es-futures-agent"><strong>Beginner ES Futures Agent</strong></a>
+          <span>A trading agent built to lose money the way a new trader does</span>
         </li>
       </ul>
     </div>
