@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simon Sang</title>
+<meta name="description" content="Simon Sang. Machine learning research and projects.">
+<meta name="theme-color" content="#000000">
+<style>
+  :root {
+    --inset: 5vw;
+    --heading: clamp(36px, 11vw, 60px);
+    --heading-gap: 40px;
+    --para-gap: 20px;
+    --t-panel: 1000ms;
+    --t-content: 500ms;
+    --t-touch: 200ms;
+    --ease-panel: cubic-bezier(.76, 0, .24, 1);
+    --ease-content: cubic-bezier(.62, 0, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
+    color: #000;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  /* Home scene */
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .fallback {
+    position: fixed; inset: 0; display: none;
+    background: radial-gradient(40% 40% at 50% 50%, rgba(110, 255, 205, .28), rgba(20, 60, 50, .12) 45%, #000 100%);
+  }
+  /* On the home scene the light is the cursor, so the system pointer is hidden. */
+  @media (hover: hover) and (pointer: fine) {
+    body[data-route="home"]:not(.menu-open):not(.nogl),
+    body[data-route="home"]:not(.menu-open):not(.nogl) * { cursor: none; }
+  }
+  .nogl #scene { display: none; }
+  .nogl .fallback { display: block; }
+
+  /* Edge labels. White with difference blending, so they read on the black
+     scene and turn black over the white panels without any colour switching. */
+  .chrome {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 var(--inset);
+    pointer-events: none;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+  .chrome > * { pointer-events: auto; white-space: nowrap; padding: .75rem 0; }
+
+  /* Rolling label: three stacked copies, the track moves up one line on hover. */
+  .roll { display: inline-block; height: 1.2em; overflow: hidden; vertical-align: bottom; }
+  .roll > span { display: flex; flex-direction: column; }
+  .roll > span > span { height: 1.2em; }
+  @media (hover: hover) and (pointer: fine) {
+    .rolls:hover .roll > span { transform: translateY(-33.333%); transition: transform var(--t-touch) ease-out; }
+  }
+
+  /* White inner pages */
+  .page {
+    position: fixed; inset: 0; z-index: 60;
+    background: #fff; color: #000;
+    visibility: hidden;
+  }
+  body:not([data-route="home"]) .page { visibility: visible; }
+  .page.leaving { visibility: visible; transform: translateY(-100%); transition: transform var(--t-panel) var(--ease-panel); }
+  .view {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column; align-items: center;
+    overflow: hidden auto;
+    padding: 0 var(--inset);
+    text-align: center;
+  }
+  .view::before, .view::after { content: ""; flex: 1 1 3rem; min-height: 3.5rem; }
+  .view.on { display: flex; animation: enter var(--t-content) ease-out both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+  .block { width: 100%; max-width: 34rem; display: flex; flex-direction: column; gap: var(--para-gap); }
+  h1 {
+    font-size: var(--heading); font-weight: 500; line-height: 1; letter-spacing: -0.02em;
+    margin-bottom: calc(var(--heading-gap) - var(--para-gap));
+    white-space: pre-line;
+  }
+  .rows { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+  .rows strong { display: block; font-weight: 500; }
+  .rows span { display: block; margin-top: 6px; opacity: .55; }
+  .links { list-style: none; display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+  .copy { position: relative; }
+  .copy output { position: absolute; left: calc(100% + .75rem); top: 50%; transform: translateY(-50%); white-space: nowrap; opacity: 0; transition: opacity var(--t-touch) ease-in-out; }
+  .copy.done output { opacity: 1; }
+  .credit { opacity: .45; font-size: .8125rem; margin-top: 20px; }
+  .credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Menu panel: rises from the bottom while its contents slide the other way,
+     so the links read as being uncovered in place. */
+  .menu {
+    position: fixed; inset: 0; z-index: 100;
+    background: #fff; color: #000;
+    overflow: hidden;
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+  .menu .stage { position: absolute; inset: 0; display: grid; place-items: center; transform: translateY(-100%); }
+  .menu.open, .menu.closing { visibility: visible; }
+  .menu.open { transform: none; transition: transform var(--t-panel) var(--ease-panel); }
+  .menu.open .stage { transform: none; transition: transform var(--t-panel) var(--ease-panel); }
+  .menu.closing { transform: translateY(-100%); transition: transform var(--t-panel) var(--ease-panel) var(--t-touch); }
+  .menu.closing .stage { transform: translateY(100%); transition: transform var(--t-panel) var(--ease-panel) var(--t-touch); }
+  .menu ul { list-style: none; }
+  .menu li { overflow: hidden; }
+  .menu a {
+    display: block;
+    font-size: var(--heading); font-weight: 500; line-height: 1;
+    transform: translateY(100%);
+    transition: color var(--t-touch);
+  }
+  .menu.open a { transform: none; transition: transform var(--t-content) var(--ease-content) 700ms, color var(--t-touch); }
+  .menu.closing a { transform: translateY(-100%); transition: transform var(--t-content) var(--ease-content); }
+  @media (hover: hover) and (pointer: fine) {
+    .menu ul:hover a { color: #ccc; }
+    .menu ul a:hover { color: #000; }
+  }
+
+  /* Loader: a counter that collapses to a point, then the cover lifts. */
+  .loader {
+    position: fixed; inset: 0; z-index: 1000;
+    display: grid; place-items: center;
+    background: #fff; color: #000;
+    cursor: wait;
+  }
+  .loader span { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .loader.shrink span { transform: scale(0); transition: transform var(--t-content) var(--ease-content); }
+  .loader.lift { transform: translateY(-100%); transition: transform var(--t-panel) var(--ease-panel); }
+
+  /* Portrait screens */
+  @media (max-aspect-ratio: 1/1) {
+    .chrome { align-items: flex-start; padding-top: 1.5rem; }
+    body[data-route="home"]:not(.menu-open) .chrome { display: block; padding: 0; }
+    body[data-route="home"]:not(.menu-open) .chrome > * { position: absolute; left: 50%; transform: translate(-50%, -50%); }
+    body[data-route="home"]:not(.menu-open) #brand { top: 12.5%; }
+    body[data-route="home"]:not(.menu-open) #toggle { top: 87.5%; }
+    .view::before, .view::after { flex-basis: 5rem; min-height: 4.5rem; }
+    .copy output { left: 50%; top: calc(100% + .4rem); transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body data-route="home">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"></div>
+
+<main class="page" id="page">
+  <section class="view" data-view="research" aria-labelledby="h-research">
+    <div class="block">
+      <h1 id="h-research">Research</h1>
+      <ul class="rows">
+        <li>
+          <strong>Beyond Query Linearity: The Case for Nonlinear Queries</strong>
+          <span>Co-author, accepted to the SLM-Agents workshop at NeurIPS 2026</span>
+        </li>
+        <li>
+          <strong>Alignment Without Binding: A Credit-Depth Threshold for Cross-Modal Transfer in Local Learning</strong>
+          <span>With Anthony Yeh, accepted to NeurIPS 2026 workshops</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="view" data-view="projects" aria-labelledby="h-projects">
+    <div class="block">
+      <h1 id="h-projects">Projects</h1>
+      <ul class="rows">
+        <li>
+          <a class="rolls" href="https://github.com/25simsa1/nest-pareto-negotiation" target="_blank" rel="noopener"><strong data-roll>Pareto Multi-Attribute Negotiation</strong></a>
+          <span>Top 5 at NANDAHack, hosted by the MIT Media Lab and HCLTech</span>
+        </li>
+        <li>
+          <a class="rolls" href="https://colbymajorguide.com" target="_blank" rel="noopener"><strong data-roll>Colby Major Guide</strong></a>
+          <span>Every Colby program and its requirements as one interactive chart</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="view" data-view="about" aria-label="About">
+    <div class="block">
+      <p>I'm a sophomore at Colby, originally from Kansas City, KS<br>
+        I'm double majoring in math and economics, with a minor in computer science<br>
+        I spend most of my time doing research into machine learning topics, specifically interpretability, transformer attention, predictive coding and world models</p>
+      <p>On a less academic note, I'm president of Colby's Chess Club, which we are bringing back this year<br>
+        I spend a good amount of time at the gym<br>
+        I write about markets in the Colby Financial Review, and I try to create small, useful tools<br>
+        I've created a visualization of all of Colby's majors, and currently I'm trying to start a YouTube channel to explain various math and AI concepts</p>
+      <p class="credit">The creature on the home page traces a Lorenz attractor, with rendering inspired by <a href="https://temrysh.com" target="_blank" rel="noopener">Artem Gavrysh</a> and layout by <a href="https://shanzhy.io" target="_blank" rel="noopener">Shanzhy Ilarionov</a></p>
+    </div>
+  </section>
+
+  <section class="view" data-view="contact" aria-labelledby="h-contact">
+    <div class="block">
+      <h1 id="h-contact">Say hello</h1>
+      <ul class="links">
+        <li class="copy"><button class="rolls" id="email" type="button" aria-label="Copy email address"><span data-roll>slsang29@colby.edu</span></button><output aria-live="polite">Copied!</output></li>
+        <li><a class="rolls" href="https://github.com/25simsa1" target="_blank" rel="noopener"><span data-roll>GitHub</span></a></li>
+        <li><a class="rolls" href="https://linkedin.com/in/simonsang" target="_blank" rel="noopener"><span data-roll>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<nav class="menu" id="menu" aria-label="Main" inert>
+  <div class="stage">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="chrome">
+  <a class="rolls" id="brand" href="#home"><span data-roll>Simon Sang</span></a>
+  <button class="rolls" id="toggle" type="button" aria-expanded="false" aria-controls="menu"><span data-roll>Explore</span></button>
+</div>
+
+<div class="loader" id="loader" aria-hidden="true"><span>0%</span></div>
+
+<script>
+/* ------------------------------------------------------------------ */
+/* Page shell: loader, rolling labels, menu, routes, copy email        */
+/* ------------------------------------------------------------------ */
+(() => {
+  const body = document.body;
+  const menu = document.getElementById('menu');
+  const page = document.getElementById('page');
+  const toggle = document.getElementById('toggle');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ROUTES = ['home', 'research', 'projects', 'about', 'contact'];
+
+  // Build the three stacked copies each rolling label needs.
+  function setRoll(el, text) {
+    el.textContent = '';
+    el.classList.add('roll');
+    const track = document.createElement('span');
+    for (let i = 0; i < 3; i++) {
+      const s = document.createElement('span');
+      s.textContent = text;
+      if (i) s.setAttribute('aria-hidden', 'true');
+      track.appendChild(s);
+    }
+    el.appendChild(track);
+  }
+  document.querySelectorAll('[data-roll]').forEach((el) => setRoll(el, el.textContent));
+  const toggleLabel = toggle.querySelector('[data-roll]');
+
+  let route = 'home', open = false, timer = 0;
+  function label() {
+    setRoll(toggleLabel, open ? 'Close' : route === 'home' ? 'Explore' : 'Menu');
+  }
+  function show(next) {
+    route = next;
+    body.dataset.route = next;
+    page.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.dataset.view === next));
+    document.title = next === 'home' ? 'Simon Sang' : next[0].toUpperCase() + next.slice(1) + ' | Simon Sang';
+    label();
+  }
+  function setMenu(next) {
+    if (open === next) return;
+    open = next;
+    clearTimeout(timer);
+    body.classList.toggle('menu-open', open);
+    menu.inert = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.remove('open', 'closing');
+    void menu.offsetWidth;
+    menu.classList.add(open ? 'open' : 'closing');
+    if (!open) timer = setTimeout(() => menu.classList.remove('closing'), 1300);
+    label();
+  }
+  function go(next) {
+    if (!ROUTES.includes(next)) next = 'home';
+    if (open) {                       // the panel covers everything, so swap underneath it
+      show(next);
+      setMenu(false);
+    } else if (next === 'home' && route !== 'home' && !still) {
+      page.classList.add('leaving');  // lift the white page off the scene
+      setTimeout(() => { show('home'); page.classList.remove('leaving'); }, 1000);
+      body.dataset.route = 'home';
+      route = 'home'; label();
+    } else {
+      show(next);
+    }
+    if (location.hash.slice(1) !== next) history.pushState(null, '', '#' + next);
+  }
+
+  toggle.addEventListener('click', () => setMenu(!open));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    go(a.getAttribute('href').slice(1));
+  });
+  addEventListener('popstate', () => { setMenu(false); show(ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home'); });
+
+  const email = document.getElementById('email');
+  email.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('slsang29@colby.edu'); } catch (e) { return; }
+    email.parentElement.classList.add('done');
+    setTimeout(() => email.parentElement.classList.remove('done'), 1600);
+  });
+
+  show(ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+
+  // Loader
+  const loader = document.getElementById('loader');
+  const count = loader.firstElementChild;
+  const finish = () => {
+    loader.classList.add('shrink');
+    setTimeout(() => loader.classList.add('lift'), still ? 0 : 450);
+    setTimeout(() => loader.remove(), still ? 50 : 1500);
+    window.dispatchEvent(new Event('scene-reveal'));
+  };
+  if (still) { count.textContent = '100%'; finish(); }
+  else {
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / 900);
+      count.textContent = Math.round((1 - Math.pow(1 - k, 3)) * 100) + '%';
+      if (k < 1) requestAnimationFrame(tick); else finish();
+    };
+    requestAnimationFrame(tick);
+    setTimeout(() => { if (document.body.contains(loader) && !loader.classList.contains('shrink')) finish(); }, 2500);
+  }
+})();
+
+/* ------------------------------------------------------------------ */
+/* The creature                                                        */
+/*                                                                     */
+/* Its head follows a Lorenz attractor. The body is a chain dragged    */
+/* behind the head, so the spine is always the recent trajectory of    */
+/* the system. Ribs, fins, the body shell and the nerve cord are all   */
+/* generated in the vertex shader from the spine points. Raw WebGL,    */
+/* no libraries.                                                       */
+/* ------------------------------------------------------------------ */
+(() => {
+  const CONFIG = {
+    light: [0.40, 0.95, 0.80],   // colour of the light and everything it tints
+    milk:  [0.88, 1.00, 0.94],   // translucent body colour
+    lum:   [0.30, 1.00, 0.70],   // fin glow
+    size: 0.8,                   // creature scale, world units
+    pace: 0.2,                   // how fast the attractor runs
+  };
+
+  const cv = document.getElementById('scene');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+
+  const NJ = 60;       // spine joints
+  const NK = 6;        // ribs per joint
+  const RS = 10;       // segments along a rib
+  const SUBS = 4;      // shell steps between joints
+  const SIDES = 12;    // shell sides
+  const TWIST = 0.34;  // ribs spiral around the body by this much per joint
+  const DUST = 130;
+  const TAN = Math.tan(0.4);
+  let R = CONFIG.size, SEG = 3.3 * R / NJ;   // both are refitted to the window in resize()
+  let ex = 1.05, ey = 0.8;                   // how far the attractor reaches across and up
+
+  const PRELUDE = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 uCam, uLight, uCol;
+uniform float uGlow, uR, uT;
+float dith(vec2 p){ return (fract(52.9829189*fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5)/255.0; }
+vec3 tone(vec3 c, vec2 fc){ return 1.0 - exp(-c*2.0) + dith(fc); }
+`;
+
+  const VS_BODY = `
+precision highp float;
+#define NJ ${NJ}
+attribute vec4 aA;      // joint, distance along rib, rib index or shell angle, part
+attribute float aS;     // across the ribbon, -1 to 1
+uniform vec4 uSp[NJ];   // spine point, w = how open its ribs are
+uniform vec3 uSs[NJ];   // side vector
+uniform vec3 uCam;
+uniform vec2 uProj;
+uniform float uR, uBeat, uSpd, uPx;
+varying vec3 vP, vN, vT;
+varying vec4 vD;        // part, along, body fraction, across
+varying vec2 vE;        // beat, joint
+const float NJF = float(NJ);
+const float PI = 3.14159265, TAU = 6.2831853;
+
+vec3 pt(float i){ return uSp[int(clamp(i, 0.0, NJF - 1.0) + 0.5)].xyz; }
+vec3 sp(float i){
+  float i0 = floor(i), f = i - i0;
+  vec3 a = pt(i0 - 1.0), b = pt(i0), c = pt(i0 + 1.0), d = pt(i0 + 2.0);
+  return 0.5*(2.0*b + (c - a)*f + (2.0*a - 5.0*b + 4.0*c - d)*f*f + (3.0*(b - c) + d - a)*f*f*f);
+}
+vec3 side(float i){
+  float i0 = floor(i), f = i - i0;
+  return mix(uSs[int(clamp(i0, 0.0, NJF - 1.0) + 0.5)], uSs[int(clamp(i0 + 1.0, 0.0, NJF - 1.0) + 0.5)], f);
+}
+float bell(float v){ return exp(-v*v); }
+float bodyR(float x){
+  float nose = sqrt(clamp(x/0.05, 0.0, 1.0));
+  return uR*(0.022 + 0.085*bell((x - 0.24)/0.26) + 0.018*(1.0 - x))*nose*(1.0 - 0.85*smoothstep(0.7, 1.0, x));
+}
+// A crest a third of the way down and a fan at the tail.
+float ribLen(float x){
+  return uR*(0.10 + 0.50*bell((x - 0.30)/0.20) + 0.38*bell((x - 0.97)/0.07))*smoothstep(0.02, 0.10, x);
+}
+void frame(float j, out vec3 c, out vec3 T, out vec3 S, out vec3 U){
+  c = sp(j);
+  T = normalize(sp(j - 0.3) - sp(j + 0.3));   // toward the head
+  S = side(j); S = normalize(S - T*dot(S, T));
+  U = cross(T, S);
+}
+vec3 ribP(float j, float k, float u, out vec3 T, out vec3 D, out float beat){
+  float x = j/(NJF - 1.0);
+  vec3 c, S, U; frame(j, c, T, S, U);
+  float a = (k + 0.5)/${NK}.0*TAU + j*${TWIST};
+  D = normalize(cos(a)*S + 0.75*sin(a)*U);
+  float o = smoothstep(0.0, 1.0, uSp[int(j + 0.5)].w);
+  beat = sin(uBeat*2.4 - j*0.5 + k*1.047);
+  float br = sin(uBeat - x*8.0)*(0.3 + 0.7*uSpd);
+  float len = ribLen(x)*(0.3 + 0.7*o)*(1.0 + 0.12*br);
+  float th = 1.2 + 0.95*u*u - 0.32*beat*u + 0.25*br;
+  th = mix(2.85, th, o);                      // closed ribs lie back along the body
+  vec3 along = D*sin(th) + T*cos(th);
+  return c + D*bodyR(x)*0.9 + along*len*u;
+}
+void main(){
+  float j = aA.x, u = aA.y, k = aA.z, part = aA.w;
+  float x = j/(NJF - 1.0);
+  vec3 P, n, tg; float beat = 0.0;
+  if (part < 1.5) {
+    vec3 T, D, T2, D2; float b2;
+    P = ribP(j, k, u, T, D, beat);
+    tg = normalize(ribP(j, k, u + 0.03, T2, D2, b2) - P);
+    if (part < 0.5) {                         // rib: a ribbon turned to face the camera
+      vec3 sv = normalize(cross(tg, normalize(uCam - P)));
+      float w = uR*0.011*pow(max(1.0 - u, 0.0), 0.7)*(0.4 + 0.6*smoothstep(0.0, 0.06, u));
+      w = max(w, uPx*length(uCam - P)*0.6);
+      P += sv*aS*w; n = sv;
+    } else {                                  // fin: a soft blade along the rib
+      vec3 W = normalize(cross(T, D));
+      float w = uR*0.05*pow(max(sin(PI*u), 0.0), 0.9)*(1.0 - 0.45*u)*clamp(ribLen(x)/(uR*0.15), 0.0, 1.0);
+      P += W*aS*w; n = normalize(cross(tg, W));
+    }
+  } else if (part < 2.5) {                    // body shell
+    vec3 c, T, S, U; frame(j, c, T, S, U);
+    float a = k*TAU;
+    P = c + (cos(a)*S + 0.6*sin(a)*U)*bodyR(x);
+    n = normalize(cos(a)*S + sin(a)*U/0.6); tg = T;
+  } else {                                    // nerve cord, beaded at each joint
+    vec3 c, T, S, U; frame(j, c, T, S, U);
+    vec3 sv = normalize(cross(T, normalize(uCam - c)));
+    float w = uR*0.008*(0.55 + 0.45*cos(fract(j)*TAU));
+    w = max(w, uPx*length(uCam - c)*0.7);
+    P = c + sv*aS*w; n = sv; tg = T;
+  }
+  vP = P; vN = n; vT = tg;
+  vD = vec4(part, u, x, aS); vE = vec2(beat, j);
+  vec3 q = P - uCam;
+  gl_Position = vec4(q.x*uProj.x, q.y*uProj.y, 0.0, -q.z);
+}`;
+
+  const FS_BODY = PRELUDE + `
+uniform vec3 uMilk, uLum;
+varying vec3 vP, vN, vT;
+varying vec4 vD;
+varying vec2 vE;
+const float TAU = 6.2831853;
+// The light as seen along a ray: a tight blob where the ray passes near it.
+vec3 lightAlong(vec3 p, vec3 d){
+  vec3 q = uLight - p; float tc = dot(q, d);
+  float dd = length(q - d*tc)/uR;
+  return uCol*uGlow*7.0/(1.0 + 160.0*dd*dd)*smoothstep(-0.35, 0.25, dot(normalize(q), d));
+}
+vec3 lightSoft(vec3 p, vec3 d){
+  vec3 q = uLight - p; float c = 0.5 + 0.5*dot(normalize(q), d); float ds = length(q)/uR;
+  return uCol*uGlow*0.24*c*c/(1.0 + 0.8*ds*ds);
+}
+vec3 hue(float h){ return clamp(abs(fract(h + vec3(0.0, 0.667, 0.333))*6.0 - 3.0) - 1.0, 0.0, 1.0); }
+// Refract once per colour channel so edges pick up a faint fringe.
+vec3 through(vec3 rd, vec3 n, float spread, float squash, float tight, float soft){
+  vec3 tr;
+  for (int i = 0; i < 3; i++) {
+    float ior = 1.1 + spread*(float(i) - 1.0);
+    vec3 d = refract(rd, n, 1.0/ior);
+    d = normalize(d - n*dot(d, n)*squash);
+    vec3 e = lightAlong(vP, d)*tight + lightSoft(vP, d)*soft;
+    if (i == 0) tr.r = e.r; else if (i == 1) tr.g = e.g; else tr.b = e.b;
+  }
+  return tr;
+}
+// Strand highlight: brightest where the strand lies across the half vector.
+vec3 strand(vec3 tg, vec3 h, float shift, float p1, float a1, float p2, float a2){
+  float th = dot(tg, h); vec3 s;
+  for (int i = 0; i < 3; i++) {
+    float tt = th + (float(i) - 1.0)*shift;
+    float sa = sqrt(max(1.0 - tt*tt, 0.0));
+    float e = pow(sa, p1)*a1 + pow(sa, p2)*a2;
+    if (i == 0) s.r = e; else if (i == 1) s.g = e; else s.b = e;
+  }
+  return s;
+}
+void main(){
+  float part = vD.x, u = vD.y, x = vD.z, ac = clamp(vD.w, -1.0, 1.0);
+  vec3 v = normalize(uCam - vP), rd = -v;
+  vec3 Lq = uLight - vP; float lr = length(Lq); vec3 l = Lq/max(lr, 1e-4); float ld = lr/uR;
+  float near = uGlow/(1.0 + 1.2*ld*ld);
+  float back = pow(max(dot(-v, l), 0.0), 3.0);
+  float scat = near*(0.35 + 1.2*back);
+  vec3 h = normalize(l + v);
+  vec3 n = normalize(vN), tg = normalize(vT), col;
+
+  if (part < 0.5) {                           // rib, shaded as a thin glass rod
+    n = normalize(n*ac + v*sqrt(max(1.0 - ac*ac, 0.0)));
+    float ndv = clamp(dot(n, v), 0.0, 1.0);
+    float F = 0.72*(0.04 + 0.96*pow(1.0 - ndv, 5.0));
+    col = F*lightAlong(vP, reflect(rd, n));
+    col += (1.0 - F)*through(rd, n, 0.24, 0.6, 0.35, 1.0)*(0.4 + 0.6*u);
+    float wrap = 0.5 + 0.5*dot(n, l);
+    col += uCol*uGlow*0.12*wrap*wrap/(1.0 + ld*ld*1.5) + uLum*uGlow*0.03*(0.35 + 0.65*u);   // faint glow of its own, so it never vanishes far from the light
+    col += mix(vec3(1.0), uCol, 0.2)*strand(tg, h, 0.06, 180.0, 1.6, 14.0, 0.09)*near*(0.5 + 0.5*u);
+  } else if (part < 1.5) {                    // fin: glow down the middle, nothing at the edges
+    float b = pow(1.0 - abs(ac), 2.5)*0.035;
+    col = uLum*b*(0.75 + 0.25*vE.x)*(0.7 + 0.3*u) + uMilk*b*scat*1.2;
+  } else if (part < 2.5) {                    // shell: milky jelly with a pearly rim
+    if (dot(n, v) < 0.0) n = -n;
+    float ndv = clamp(dot(n, v), 0.0, 1.0);
+    float F = 0.04 + 0.96*pow(1.0 - ndv, 5.0);
+    col = F*lightAlong(vP, reflect(rd, n))*0.8;
+    col += (1.0 - F)*through(rd, n, 0.2, 0.0, 0.25, 1.5)*0.45;
+    float d = pow(ndv, 1.8);
+    col += uMilk*(0.03 + 0.075*d) + uMilk*scat*(0.05 + 0.3*d);
+    col += mix(vec3(1.0), hue(ndv*1.4 + 0.15), 0.35)*pow(1.0 - ndv, 2.5)*(0.025 + 0.2*near);
+    col *= 0.6;
+    col += strand(tg, h, 0.05, 260.0, 1.2, 20.0, 0.05)*near*sqrt(1.0 - ndv);
+    float ring = pow(0.5 + 0.5*cos(vE.y*TAU), 10.0);   // one bright band per vertebra
+    col += mix(uMilk, hue(ndv*1.2 + x*0.6), 0.18)*ring*(0.012 + 0.05*pow(ndv, 0.7) + near*0.45*(0.4 + 0.6*ndv));
+  } else {                                    // nerve cord: a pulse running head to tail
+    float pulse = pow(0.5 + 0.5*sin(uT*3.0 - x*28.0), 6.0);
+    col = uCol*(0.08 + 0.9*pulse)*(1.0 - 0.6*x)*(1.0 + near)*(1.0 - 0.6*abs(ac));
+  }
+  if (part < 2.5) {
+    float nh = abs(dot(n, h));
+    col += mix(uCol, vec3(1.0), 0.6)*(pow(nh, 400.0)*3.0 + pow(nh, 40.0)*0.12)*near;
+  }
+  col *= 1.0 - 0.35*x;
+  col *= exp(-max((uLight.z - vP.z)/uR, 0.0)*0.22);   // dimmer once it swims behind the light
+  gl_FragColor = vec4(tone(col, gl_FragCoord.xy), 1.0);
+}`;
+
+  const VS_QUAD = `attribute vec2 aP; void main(){ gl_Position = vec4(aP, 0.0, 1.0); }`;
+  const FS_BACK = PRELUDE + `
+uniform vec2 uRes, uLs;
+uniform float uPpu;
+float hash(vec2 p){ p = fract(p*vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y)*p.x); }
+void main(){
+  float r = length(gl_FragCoord.xy - uLs)/uPpu;
+  vec3 col = uCol*uGlow*0.045/(r + 0.03);                       // haze
+  col += mix(uCol, vec3(1.0), 0.55)*uGlow*(1.5/(1.0 + 14000.0*r*r) + 0.11/(1.0 + 70.0*r*r));
+  vec2 c = gl_FragCoord.xy/uRes - 0.5;
+  col *= 1.0 - 0.7*smoothstep(0.25, 0.8, length(c));
+  col += (hash(gl_FragCoord.xy + fract(uT)*91.0) - 0.5)*0.012;  // grain
+  gl_FragColor = vec4(tone(max(col, 0.0), gl_FragCoord.xy), 1.0);
+}`;
+
+  const VS_DUST = `
+precision highp float;
+attribute vec4 aSeed;
+uniform vec3 uCam, uLight;
+uniform vec2 uProj;
+uniform float uT, uPx, uFocus;
+varying float vB, vSoft;
+void main(){
+  float w = aSeed.w;
+  float z = mix(1.6, -6.0, pow(aSeed.z, 0.8));
+  float D = uCam.z - z;
+  vec3 P = vec3(aSeed.x*D*0.75 + 0.12*sin(uT*0.09 + w*17.0),
+                (fract(aSeed.y*0.5 + 0.5 - uT*0.004*(1.0 + w) + w)*2.0 - 1.0)*D*0.5, z);
+  float dist = length(P - uCam);
+  float base = 0.0055*(0.6 + 0.8*w);
+  float coc = abs(dist - uFocus)*0.008;                          // out of focus motes grow and fade
+  gl_PointSize = clamp((base + coc)*2.0/(uPx*dist), 1.5, 48.0);
+  vec3 q = P - uLight;
+  float spread = base/(base + coc);
+  float tw = 0.75 + 0.25*sin(uT*(0.8 + w*2.0) + w*40.0);
+  vB = tw*(0.16*exp(-max(dist - uFocus, 0.0)*0.07) + 2.4/(1.0 + dot(q, q)*3.0))*mix(1.0, spread*spread, 0.8);
+  vSoft = clamp(coc*150.0, 0.0, 1.0);
+  vec3 r = P - uCam;
+  gl_Position = vec4(r.x*uProj.x, r.y*uProj.y, 0.0, -r.z);
+}`;
+  const FS_DUST = `
+precision mediump float;
+uniform vec3 uDust;
+varying float vB, vSoft;
+void main(){
+  vec2 c = gl_PointCoord*2.0 - 1.0; float d = dot(c, c);
+  if (d > 1.0) discard;
+  float prof = mix(1.0 - d, smoothstep(1.0, 0.75, d)*(0.7 + 0.3*d), vSoft);
+  gl_FragColor = vec4(uDust*vB*prof, 1.0);
+}`;
+
+  /* ---- simulation state ---- */
+  const P = new Float32Array(NJ * 3), S = new Float32Array(NJ * 3);
+  const spU = new Float32Array(NJ * 4), open = new Float32Array(NJ);
+  const L = [0.1, 0, 20];                    // Lorenz state
+  const centre = [0, 0, 0];
+  const light = { x: 0, y: 0.1 };
+  const aim = { x: 0, y: 0.1 };
+  let s0 = [0, 1, 0];
+  let t = 0, beat = 0, spd = 0, hasPointer = false, reveal = -1, glow = 0;
+  let W = 1, H = 1, bw = 1, bh = 1, aspect = 1, camZ = 4.2, scale = 1;
+
+  function lorenz(h) {
+    const [x, y, z] = L;
+    L[0] += 10 * (y - x) * h;
+    L[1] += (x * (28 - z) - y) * h;
+    L[2] += (x * y - 8 / 3 * z) * h;
+  }
+  function head(out) {
+    out[0] = centre[0] + L[0] / 20 * ex;
+    out[1] = centre[1] + (L[2] - 24) / 24 * ey;
+    out[2] = centre[2] + L[1] / 26 * 0.7;
+  }
+  const hp = [0, 0, 0];
+  for (let i = 0; i < 4000; i++) lorenz(0.002);
+  head(hp);
+  for (let i = 0; i < NJ; i++) { P[i * 3] = hp[0] - i * SEG; P[i * 3 + 1] = hp[1]; P[i * 3 + 2] = hp[2]; }
+
+  function step(dt) {
+    t += dt;
+
+    // Light: a damped spring toward the pointer, or a slow drift when idle.
+    // The light is the cursor. With a pointer on the page it sits exactly under it,
+    // and it only drifts by itself when there is no pointer (touch screens, or the mouse has left).
+    if (!hasPointer) { aim.x = 0.28 * Math.sin(t * 0.13); aim.y = 0.08 + 0.16 * Math.sin(t * 0.19); }
+    const follow = Math.min(1, dt * (hasPointer ? 40 : 1.5));
+    light.x += (aim.x - light.x) * follow;
+    light.y += (aim.y - light.y) * follow;
+
+    // The whole attractor leans a little toward the light.
+    const lean = Math.min(1, dt * 0.8);
+    centre[0] += (light.x * 0.5 - centre[0]) * lean;
+    centre[1] += (light.y * 0.5 - centre[1]) * lean;
+
+    const px = P[0], py = P[1], pz = P[2];
+    const h = dt * CONFIG.pace / 6;
+    for (let i = 0; i < 6; i++) lorenz(h);
+    head(hp);
+    P[0] = hp[0]; P[1] = hp[1]; P[2] = hp[2];
+    const v = Math.hypot(P[0] - px, P[1] - py, P[2] - pz) / Math.max(dt, 1e-4);
+    spd += (Math.min(1, v / (3.5 * R)) - spd) * Math.min(1, dt * 2);
+    beat += dt * (0.7 + 1.3 * spd);
+
+    // Each joint is dragged to a fixed distance behind the one ahead of it.
+    for (let i = 1; i < NJ; i++) {
+      const a = i * 3, b = a - 3;
+      let dx = P[a] - P[b], dy = P[a + 1] - P[b + 1], dz = P[a + 2] - P[b + 2];
+      const d = Math.hypot(dx, dy, dz) || 1;
+      P[a] = P[b] + dx / d * SEG; P[a + 1] = P[b + 1] + dy / d * SEG; P[a + 2] = P[b + 2] + dz / d * SEG;
+    }
+
+    // Side vectors, carried down the body so the ribs never flip.
+    let rx = s0[0], ry = s0[1], rz = s0[2];
+    for (let i = 0; i < NJ; i++) {
+      const a = Math.max(i - 1, 0) * 3, b = Math.min(i + 1, NJ - 1) * 3;
+      let tx = P[a] - P[b], ty = P[a + 1] - P[b + 1], tz = P[a + 2] - P[b + 2];
+      let l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l;
+      const d = rx * tx + ry * ty + rz * tz;
+      rx -= tx * d; ry -= ty * d; rz -= tz * d;
+      l = Math.hypot(rx, ry, rz) || 1; rx /= l; ry /= l; rz /= l;
+      S[i * 3] = rx; S[i * 3 + 1] = ry; S[i * 3 + 2] = rz;
+      if (!i) s0 = [rx, ry, rz];
+    }
+
+    // Ribs unfurl head to tail after the reveal, and fold away from the light when it comes close.
+    const since = reveal < 0 ? -1 : t - reveal;
+    for (let i = 0; i < NJ; i++) {
+      const dx = P[i * 3] - light.x, dy = P[i * 3 + 1] - light.y, dz = P[i * 3 + 2];
+      const shy = 1 - 0.85 * Math.exp(-(dx * dx + dy * dy + dz * dz) / (0.2 * R * R));
+      const want = Math.min(1, Math.max(0, (since - 0.3 - i * 0.022) * 2)) * shy;
+      const d = want - open[i];
+      open[i] += Math.max(-4 * dt, Math.min(2.2 * dt, d));
+      spU[i * 4] = P[i * 3]; spU[i * 4 + 1] = P[i * 3 + 1]; spU[i * 4 + 2] = P[i * 3 + 2]; spU[i * 4 + 3] = open[i];
+    }
+    glow += ((since < 0 ? 0 : 2) - glow) * Math.min(1, dt * 1.6);
+  }
+
+  /* ---- WebGL ---- */
+  let gl, prog = {}, buf = {}, counts = {}, raf = 0, dead = false;
+
+  function fail() { dead = true; cancelAnimationFrame(raf); document.body.classList.add('nogl'); }
+
+  function program(vs, fs) {
+    const mk = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const p = gl.createProgram();
+    gl.attachShader(p, mk(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) {
+      const name = gl.getActiveUniform(p, i).name.replace('[0]', '');
+      u[name] = gl.getUniformLocation(p, name);
+    }
+    return { p, u };
+  }
+
+  function mesh() {
+    const out = [];
+    const quad = (a, b, c, d) => { for (const q of [a, b, c, b, d, c]) out.push(...q); };
+    for (let j = 2; j < NJ; j++) {
+      for (let k = 0; k < NK; k++) {
+        for (let s = 0; s < RS; s++) {
+          const u0 = s / RS, u1 = (s + 1) / RS;
+          for (const part of [1, 0]) {        // fins first, ribs over them
+            quad([j, u0, k, part, -1], [j, u1, k, part, -1], [j, u0, k, part, 1], [j, u1, k, part, 1]);
+          }
+        }
+      }
+    }
+    const steps = (NJ - 1) * SUBS;
+    for (let s = 0; s < steps; s++) {
+      const j0 = s / SUBS, j1 = (s + 1) / SUBS;
+      for (let a = 0; a < SIDES; a++) {
+        const k0 = a / SIDES, k1 = (a + 1) / SIDES;
+        quad([j0, 0, k0, 2, 0], [j1, 0, k0, 2, 0], [j0, 0, k1, 2, 0], [j1, 0, k1, 2, 0]);
+      }
+      quad([j0, 0, 0, 3, -1], [j1, 0, 0, 3, -1], [j0, 0, 0, 3, 1], [j1, 0, 0, 3, 1]);
+    }
+    return new Float32Array(out);
+  }
+
+  function init() {
+    gl = cv.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+    if (!gl || gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) < NJ * 2 + 16) return fail();
+    try {
+      prog.back = program(VS_QUAD, FS_BACK);
+      prog.body = program(VS_BODY, FS_BODY);
+      prog.dust = program(VS_DUST, FS_DUST);
+    } catch (e) { console.error(e); window.sceneError = String(e.message); return fail(); }
+
+    buf.quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+    const m = mesh();
+    counts.body = m.length / 5;
+    buf.body = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.body);
+    gl.bufferData(gl.ARRAY_BUFFER, m, gl.STATIC_DRAW);
+
+    const d = new Float32Array(DUST * 4);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < DUST; i++) { d[i * 4] = rnd() * 2 - 1; d[i * 4 + 1] = rnd() * 2 - 1; d[i * 4 + 2] = rnd(); d[i * 4 + 3] = rnd(); }
+    buf.dust = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.dust);
+    gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+
+    gl.disable(gl.DEPTH_TEST);
+    resize();
+  }
+
+  function resize() {
+    if (dead) return;
+    W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2) * scale;
+    bw = Math.max(2, Math.round(W * dpr)); bh = Math.max(2, Math.round(H * dpr));
+    cv.width = bw; cv.height = bh;
+    aspect = bw / bh;
+    // Fit the creature and its path to the window, so phones get a smaller animal on a taller path.
+    const halfW = camZ * TAN * aspect, halfH = camZ * TAN;
+    R = Math.min(CONFIG.size, halfW * 0.75);
+    SEG = 3.3 * R / NJ;
+    ex = Math.min(1.8, halfW * 0.6);
+    ey = Math.min(1.15, halfH * 0.6);
+    if (gl) gl.viewport(0, 0, bw, bh);
+  }
+
+  function attrib(p, name, size, stride, offset) {
+    const loc = gl.getAttribLocation(p, name);
+    if (loc < 0) return;
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset);
+  }
+
+  function draw() {
+    if (dead) return;
+    const f = 1 / TAN;
+    const common = (pr) => {
+      gl.useProgram(pr.p);
+      const u = pr.u;
+      if (u.uCam) gl.uniform3f(u.uCam, 0, 0, camZ);
+      if (u.uLight) gl.uniform3f(u.uLight, light.x, light.y, 0);
+      if (u.uCol) gl.uniform3fv(u.uCol, CONFIG.light);
+      if (u.uGlow) gl.uniform1f(u.uGlow, glow);
+      if (u.uR) gl.uniform1f(u.uR, R);
+      if (u.uT) gl.uniform1f(u.uT, t);
+      if (u.uProj) gl.uniform2f(u.uProj, f / aspect, f);
+      if (u.uPx) gl.uniform1f(u.uPx, 2 * TAN / bh);
+      return u;
+    };
+
+    gl.disable(gl.BLEND);
+    let u = common(prog.back);
+    gl.uniform2f(u.uRes, bw, bh);
+    gl.uniform2f(u.uLs, (0.5 + 0.5 * light.x / (camZ * TAN * aspect)) * bw, (0.5 + 0.5 * light.y / (camZ * TAN)) * bh);
+    gl.uniform1f(u.uPpu, bh / (2 * camZ * TAN));
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.quad);
+    attrib(prog.back.p, 'aP', 2, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    u = common(prog.dust);
+    gl.uniform1f(u.uFocus, camZ);
+    gl.uniform3f(u.uDust, 0.35 * glow / 2 * (CONFIG.light[0] * 0.65 + 0.35), 0.35 * glow / 2 * (CONFIG.light[1] * 0.65 + 0.35), 0.35 * glow / 2 * (CONFIG.light[2] * 0.65 + 0.35));
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.dust);
+    attrib(prog.dust.p, 'aSeed', 4, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, DUST);
+
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR);   // screen blend, so overlaps brighten without clipping
+    u = common(prog.body);
+    gl.uniform4fv(u.uSp, spU);
+    gl.uniform3fv(u.uSs, S);
+    gl.uniform1f(u.uBeat, beat);
+    gl.uniform1f(u.uSpd, spd);
+    gl.uniform3fv(u.uMilk, CONFIG.milk);
+    gl.uniform3fv(u.uLum, CONFIG.lum);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf.body);
+    attrib(prog.body.p, 'aA', 4, 20, 0);
+    attrib(prog.body.p, 'aS', 1, 20, 16);
+    gl.drawArrays(gl.TRIANGLES, 0, counts.body);
+  }
+
+  /* ---- input and loop ---- */
+  function point(e) {
+    aim.x = (e.clientX / W * 2 - 1) * camZ * TAN * aspect;
+    aim.y = (1 - e.clientY / H * 2) * camZ * TAN;
+    hasPointer = true;
+  }
+  const release = (e) => { if (e.pointerType !== 'mouse' || e.type === 'mouseleave') hasPointer = false; };
+  addEventListener('pointermove', point, { passive: true });
+  addEventListener('pointerdown', point, { passive: true });
+  addEventListener('pointerup', release, { passive: true });
+  addEventListener('pointercancel', release, { passive: true });
+  document.documentElement.addEventListener('mouseleave', release);
+  addEventListener('resize', () => { resize(); if (still) draw(); });
+  addEventListener('scene-reveal', () => { reveal = t; });
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); });
+  cv.addEventListener('webglcontextrestored', () => { prog = {}; buf = {}; init(); start(); });
+
+  resize();
+  for (let i = 0; i < 500; i++) step(1 / 60);       // let the body curl into the attractor before showing it
+  init();
+
+  let slow = 0, frames = 0;
+  function start() {
+    if (dead) return;
+    if (still) {
+      reveal = t;
+      for (let i = 0; i < 360; i++) step(1 / 60);
+      draw();
+      return;
+    }
+    let last = performance.now();
+    const loop = (now) => {
+      const ms = now - last; last = now;
+      step(Math.min(0.033, ms / 1000));
+      draw();
+      // If the device cannot keep up, render fewer pixels instead of dropping frames.
+      if (ms > 30) slow++;
+      if (++frames >= 90) {
+        if (slow > 45 && scale > 0.55) { scale *= 0.8; resize(); }
+        slow = 0; frames = 0;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  }
+  start();
+})();
+</script>
+</body>
+</html>
