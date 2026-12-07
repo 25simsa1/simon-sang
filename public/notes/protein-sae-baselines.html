@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Baselines for Protein SAE Features | Simon Sang</title>
+<meta name="description" content="A study of how concept scores for sparse autoencoder features of protein language models should be evaluated">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 5vw;
+    background: #fff; color: #000;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1rem; line-height: 1.5; text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before, body::after { content: ""; flex: 1 1 3rem; min-height: 5rem; }
+  a { color: inherit; text-decoration: none; }
+  .edge { position: fixed; top: 5vw; font-size: .875rem; }
+  .edge.l { left: 5vw; }
+  .edge.r { right: 5vw; }
+  main { width: 100%; max-width: 34rem; display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: clamp(32px, 8vw, 48px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .dim { opacity: .55; }
+  .u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<a class="edge l" href="/">Simon Sang</a>
+<a class="edge r" href="/#research">Back</a>
+<main>
+  <h1>Random Baselines for Protein SAE Features</h1>
+  <p>A study of how concept scores for sparse autoencoder features of protein language models should be evaluated<br>
+  The question is how much of a reported count of features that match biological concepts would also appear with features that were never trained</p>
+  <p>It compares trained sparse autoencoders with random dictionaries on ESM-2 models from 8M to 650M parameters, on models whose learning was destroyed, and on published dictionaries<br>
+  Everything is scored against residue-level Swiss-Prot annotations on splits that share no sequence clusters</p>
+  <p class="dim">This is a working draft, so the repository is private for now<br>Write to <a class="u" href="mailto:slsang29@colby.edu">slsang29@colby.edu</a> if you would like to see it</p>
+</main>
+</body>
+</html>
